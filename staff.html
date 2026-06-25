@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Персонал — VENOM SQUAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--black:#020202;--card:#0c0c0c;--border:#1c1c1c;--neon:#ff0033;--glow:rgba(255,0,51,0.6);--glow2:rgba(255,0,51,0.15);--white:#fff;--gray:#666;--light:#aaa;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#050505;}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),#660011);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(2,2,2,0.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,0,51,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.25;}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--neon);text-decoration:none;letter-spacing:3px;text-shadow:0 0 20px var(--glow);}
+.skull-spin{animation:skp 2.5s ease-in-out infinite;display:inline-block;}
+@keyframes skp{0%,100%{transform:scale(1);}50%{transform:scale(1.15) rotate(-5deg);filter:drop-shadow(0 0 10px var(--neon));}}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.4rem 0.7rem;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--neon);transition:all 0.25s;}
+.nav-links a:hover::after,.nav-links a.active::after{left:20%;right:20%;}
+.nav-links a:hover{color:var(--white);}.nav-links a.active{color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--neon);}
+.mob{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(2,2,2,0.98);flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;z-index:999;}
+.mob.open{display:flex;}
+.mob a{color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:3px;padding:0.75rem 2rem;border:1px solid rgba(255,0,51,0.15);border-radius:4px;width:80%;text-align:center;transition:all 0.3s;}
+.mob a:hover{border-color:var(--neon);color:var(--neon);}
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgr{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(180,0,0,0.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+.page-hero{position:relative;z-index:2;padding:8rem 2rem 4rem;text-align:center;background:linear-gradient(180deg,rgba(180,0,0,0.04),transparent);}
+.ph-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:5px;color:var(--neon);text-transform:uppercase;margin-bottom:0.75rem;}
+.ph-eyebrow::before{content:'// ';}
+.ph-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5rem);line-height:1;
+  background:linear-gradient(180deg,#fff 0%,#ccc 40%,#888 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(150,0,0,0.6)) drop-shadow(0 8px 0 rgba(100,0,0,0.3));margin-bottom:1rem;}
+.ph-sub{color:var(--gray);font-size:0.9rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+.ph-line{width:200px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+
+.container{max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+.section-pad{padding:4rem 2rem 6rem;}
+.sec-label{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);}
+.sec-label::before{content:'//';color:rgba(255,0,51,0.4);}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,0,51,0.3),transparent);}
+
+/* ── LEADER CARD 3D ── */
+.leader-wrap{perspective:800px;margin-bottom:4rem;}
+.leader-card{
+  background:linear-gradient(145deg,#141414,#0a0a0a);
+  border:1px solid rgba(255,0,51,0.25);
+  border-radius:16px;padding:3rem;
+  display:flex;gap:3rem;align-items:center;
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  box-shadow:0 20px 80px rgba(0,0,0,0.7),0 0 40px rgba(255,0,51,0.06);
+}
+.leader-card:hover{transform:rotateX(-3deg) rotateY(1deg) translateY(-4px);}
+.leader-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon),rgba(255,0,51,0.5),var(--neon),transparent);}
+.leader-card::after{content:'ГЛАВА';position:absolute;top:1.25rem;right:1.5rem;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:4px;color:rgba(255,0,51,0.3);}
+
+/* Glowing particles inside leader card */
+.lc-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.lc-p{position:absolute;border-radius:50%;background:var(--neon);animation:lcp linear infinite;}
+@keyframes lcp{0%{transform:translateY(100%);opacity:0;}20%{opacity:0.6;}80%{opacity:0.3;}100%{transform:translateY(-200%);opacity:0;}}
+
+.leader-avatar-3d{
+  position:relative;flex-shrink:0;
+  width:140px;height:140px;
+  perspective:300px;
+}
+.la-ring-outer{
+  position:absolute;inset:-12px;border-radius:50%;
+  border:1px solid rgba(255,0,51,0.2);
+  animation:ring-rot 6s linear infinite;
+}
+.la-ring-inner{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed rgba(255,0,51,0.15);
+  animation:ring-rot 4s linear infinite reverse;
+}
+@keyframes ring-rot{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.la-core{
+  width:140px;height:140px;border-radius:50%;
+  background:linear-gradient(145deg,#1a0000,#350008);
+  border:2px solid rgba(255,0,51,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  box-shadow:0 0 40px rgba(255,0,51,0.25),0 0 80px rgba(255,0,51,0.08),inset 0 0 30px rgba(255,0,51,0.05);
+  animation:la-pulse 3s ease-in-out infinite;
+}
+@keyframes la-pulse{0%,100%{box-shadow:0 0 30px rgba(255,0,51,0.2),0 0 60px rgba(255,0,51,0.06);}50%{box-shadow:0 0 50px rgba(255,0,51,0.35),0 0 100px rgba(255,0,51,0.12);}}
+
+.leader-info{}
+.leader-name{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:var(--white);margin-bottom:0.5rem;
+  text-shadow:0 2px 4px rgba(0,0,0,0.8);}
+.leader-role-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(255,0,51,0.1);border:1px solid rgba(255,0,51,0.3);
+  color:var(--neon);font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+  padding:0.3rem 1rem;border-radius:3px;margin-bottom:1.25rem;
+}
+.leader-bio{color:var(--light);line-height:1.8;font-size:0.92rem;max-width:500px;margin-bottom:1.5rem;}
+.leader-stats-row{display:flex;gap:2rem;flex-wrap:wrap;}
+.lst{text-align:center;}
+.lst-num{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--neon);text-shadow:0 0 15px var(--glow);}
+.lst-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;}
+
+/* ── STAFF GRID ── */
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;margin-bottom:3.5rem;}
+
+.sc{
+  background:linear-gradient(145deg,#111,#0a0a0a);
+  border:1px solid var(--border);border-radius:12px;
+  padding:2rem 1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  transform-style:preserve-3d;
+  opacity:0;transform:translateY(30px) rotateX(8deg);
+}
+.sc.vis{opacity:1;transform:translateY(0) rotateX(0);}
+.sc:hover{
+  border-color:rgba(255,0,51,0.25);
+  transform:translateY(-8px) rotateX(-4deg) rotateY(2deg);
+  box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 25px rgba(255,0,51,0.06);
+}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0;transition:opacity 0.3s;}
+.sc:hover::before{opacity:1;}
+/* shimmer effect */
+.sc::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);transform:skewX(-20deg);transition:left 0.6s;}
+.sc:hover::after{left:120%;}
+
+.sc-avatar{
+  width:80px;height:80px;border-radius:50%;margin:0 auto 1.25rem;
+  display:flex;align-items:center;justify-content:center;font-size:2.2rem;
+  background:linear-gradient(145deg,#0e0000,#1f0000);
+  border:1px solid var(--border);
+  transition:all 0.3s;
+  position:relative;
+}
+.sc-avatar::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:transparent;border:1px solid rgba(255,0,51,0);transition:border-color 0.3s,box-shadow 0.3s;}
+.sc:hover .sc-avatar::after{border-color:rgba(255,0,51,0.3);box-shadow:0 0 15px rgba(255,0,51,0.15);}
+.sc-name{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;margin-bottom:0.4rem;}
+.sc-role{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:0.75rem;filter:drop-shadow(0 0 4px rgba(255,0,51,0.3));}
+.sc-status{display:flex;align-items:center;justify-content:center;gap:0.4rem;}
+.dot{width:6px;height:6px;border-radius:50%;animation:dot-pulse 2s ease-in-out infinite;}
+.dot-green{background:#00ff88;box-shadow:0 0 6px #00ff88;}
+.dot-orange{background:#ffa500;box-shadow:0 0 6px #ffa500;}
+@keyframes dot-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+.sc-online-txt{font-size:0.7rem;color:var(--gray);font-family:'Share Tech Mono',monospace;}
+
+.sc-tag{position:absolute;top:0.85rem;right:0.85rem;font-family:'Share Tech Mono',monospace;font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:2px;}
+.tag-mod{background:rgba(255,100,0,0.1);color:#ff6400;border:1px solid rgba(255,100,0,0.2);}
+.tag-boost{background:rgba(150,0,255,0.1);color:#a050ff;border:1px solid rgba(150,0,255,0.2);}
+.tag-content{background:rgba(0,180,255,0.1);color:#00b4ff;border:1px solid rgba(0,180,255,0.2);}
+
+/* empty slot */
+.sc.empty{opacity:0.35;border-style:dashed;transform:none !important;}
+.sc.empty:hover{transform:none !important;box-shadow:none;border-color:rgba(255,0,51,0.1);}
+
+/* 3D mc block floating next to section */
+.mc-deco{
+  position:absolute;right:-80px;top:0;
+  width:60px;height:60px;transform-style:preserve-3d;
+  animation:mc-spin 20s linear infinite;
+  opacity:0.2;pointer-events:none;
+}
+@keyframes mc-spin{from{transform:rotateX(20deg) rotateY(0deg);}to{transform:rotateX(20deg) rotateY(360deg);}}
+.mf{position:absolute;width:60px;height:60px;border:1px solid rgba(255,0,0,0.3);}
+.mf.ft{background:rgba(100,0,0,0.5);transform:translateZ(30px);}
+.mf.bk{background:rgba(70,0,0,0.4);transform:rotateY(180deg) translateZ(30px);}
+.mf.lt{background:rgba(80,0,0,0.45);transform:rotateY(-90deg) translateZ(30px);}
+.mf.rt{background:rgba(90,0,0,0.45);transform:rotateY(90deg) translateZ(30px);}
+.mf.tp{background:rgba(140,0,0,0.6);transform:rotateX(90deg) translateZ(30px);box-shadow:inset 0 0 20px rgba(255,0,0,0.4);}
+.mf.bt{background:rgba(40,0,0,0.3);transform:rotateX(-90deg) translateZ(30px);}
+
+/* CTA */
+.staff-cta{
+  background:linear-gradient(145deg,#111,#0a0a0a);
+  border:1px solid rgba(255,0,51,0.15);border-radius:12px;
+  padding:3rem;text-align:center;
+  position:relative;overflow:hidden;
+  margin-top:1rem;
+}
+.staff-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+.staff-cta-title{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;margin-bottom:0.75rem;}
+.staff-cta-sub{color:var(--light);font-size:0.9rem;margin-bottom:2rem;line-height:1.7;}
+.btn-red{display:inline-block;background:linear-gradient(135deg,#ff0033,#cc0022);color:#000;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;box-shadow:0 4px 20px rgba(255,0,51,0.4);transition:all 0.3s;}
+.btn-red:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(255,0,51,0.6);}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,0,51,0.08);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);margin-bottom:0.5rem;letter-spacing:4px;}
+.foot-sub{color:var(--gray);font-size:0.7rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+
+@media(max-width:900px){.nav-links{display:none;}.burger{display:flex;}.leader-card{flex-direction:column;text-align:center;gap:2rem;}.leader-stats-row{justify-content:center;}.mc-deco{display:none;}}
+@media(max-width:600px){.section-pad{padding:3rem 1.25rem 5rem;}.leader-card{padding:2rem 1.25rem;}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div class="bgr"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><span class="skull-spin">☠</span> VENOM SQUAD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li><li><a href="rules.html">Правила</a></li>
+    <li><a href="staff.html" class="active">Персонал</a></li><li><a href="news.html">Новости</a></li>
+    <li><a href="recruitment.html">Набор</a></li><li><a href="treasury.html">Казна</a></li>
+    <li><a href="halloffame.html">Слава</a></li><li><a href="statistics.html">Статистика</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="index.html">Главная</a><a href="rules.html">Правила</a><a href="staff.html">Персонал</a>
+  <a href="news.html">Новости</a><a href="recruitment.html">Набор</a><a href="treasury.html">Казна</a>
+  <a href="halloffame.html">Слава</a><a href="statistics.html">Статистика</a><a href="gallery.html">Галерея</a>
+</div>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Команда</div>
+  <h1 class="ph-title">Персонал клана</h1>
+  <p class="ph-sub">Люди, которые делают Venom Squad сильнейшим</p>
+  <div class="ph-line"></div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- LEADER -->
+    <div class="sec-label">Руководство</div>
+    <div class="leader-wrap">
+      <div class="leader-card">
+        <div class="lc-particles" id="lcp"></div>
+        <div class="leader-avatar-3d">
+          <div class="la-ring-outer"></div>
+          <div class="la-ring-inner"></div>
+          <div class="la-core">👑</div>
+        </div>
+        <div class="leader-info">
+          <div class="leader-name">Лидер</div>
+          <div class="leader-role-badge">☠ Глава клана ☠</div>
+          <p class="leader-bio">Основатель и абсолютный лидер Venom Squad. Человек, построивший клан с нуля — за которым идут в бой без сомнений. Принимает окончательные решения и ведёт команду к победе.</p>
+          <div class="leader-stats-row">
+            <div class="lst"><div class="lst-num">∞</div><div class="lst-label">Авторитет</div></div>
+            <div class="lst"><div class="lst-num">100%</div><div class="lst-label">Лояльность</div></div>
+            <div class="lst"><div class="lst-num">№1</div><div class="lst-label">Ранг</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEAD MOD -->
+    <div class="sec-label" style="position:relative;">Главный модератор
+      <div class="mc-deco">
+        <div class="mf ft"></div><div class="mf bk"></div><div class="mf lt"></div>
+        <div class="mf rt"></div><div class="mf tp"></div><div class="mf bt"></div>
+      </div>
+    </div>
+    <div class="staff-grid">
+      <div class="sc rv">
+        <div class="sc-tag tag-mod">Гл.Мод</div>
+        <div class="sc-avatar">🛡️</div>
+        <div class="sc-name">Главный Мод</div>
+        <div class="sc-role">Head Moderator</div>
+        <div class="sc-status"><div class="dot dot-green"></div><span class="sc-online-txt">Онлайн</span></div>
+      </div>
+      <div class="sc empty rv">
+        <div class="sc-avatar" style="opacity:0.3;">❓</div>
+        <div class="sc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="sc-role" style="color:var(--gray);">Head Moderator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.5rem;font-size:0.75rem;color:var(--neon);text-decoration:none;font-family:'Share Tech Mono',monospace;">→ подать заявку</a>
+      </div>
+    </div>
+
+    <!-- JUNIOR MODS -->
+    <div class="sec-label">Младшие модераторы</div>
+    <div class="staff-grid">
+      <div class="sc rv">
+        <div class="sc-tag tag-mod">Мод</div>
+        <div class="sc-avatar">⚔️</div>
+        <div class="sc-name">Модератор #1</div>
+        <div class="sc-role">Junior Moderator</div>
+        <div class="sc-status"><div class="dot dot-green"></div><span class="sc-online-txt">Онлайн</span></div>
+      </div>
+      <div class="sc empty rv">
+        <div class="sc-avatar" style="opacity:0.3;">❓</div>
+        <div class="sc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="sc-role" style="color:var(--gray);">Junior Moderator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.5rem;font-size:0.75rem;color:var(--neon);text-decoration:none;font-family:'Share Tech Mono',monospace;">→ подать заявку</a>
+      </div>
+      <div class="sc empty rv">
+        <div class="sc-avatar" style="opacity:0.3;">❓</div>
+        <div class="sc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="sc-role" style="color:var(--gray);">Junior Moderator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.5rem;font-size:0.75rem;color:var(--neon);text-decoration:none;font-family:'Share Tech Mono',monospace;">→ подать заявку</a>
+      </div>
+    </div>
+
+    <!-- BOOSTERS -->
+    <div class="sec-label">Бустеры</div>
+    <div class="staff-grid">
+      <div class="sc rv">
+        <div class="sc-tag tag-boost">Boost</div>
+        <div class="sc-avatar">💜</div>
+        <div class="sc-name">Бустер #1</div>
+        <div class="sc-role" style="color:#a050ff;">Server Booster</div>
+        <div class="sc-status"><div class="dot" style="background:#a050ff;box-shadow:0 0 6px #a050ff;"></div><span class="sc-online-txt">Онлайн</span></div>
+      </div>
+      <div class="sc empty rv">
+        <div class="sc-avatar" style="opacity:0.3;">❓</div>
+        <div class="sc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="sc-role" style="color:var(--gray);">Server Booster</div>
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:0.5rem;font-family:'Share Tech Mono',monospace;">поддержи сервер ↑</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="sec-label">Контент-мейкеры</div>
+    <div class="staff-grid">
+      <div class="sc rv">
+        <div class="sc-tag tag-content">Контент</div>
+        <div class="sc-avatar">🎥</div>
+        <div class="sc-name">Контент #1</div>
+        <div class="sc-role" style="color:#00b4ff;">Content Creator</div>
+        <div class="sc-status"><div class="dot" style="background:#00b4ff;box-shadow:0 0 6px #00b4ff;animation-delay:0.5s;"></div><span class="sc-online-txt">Онлайн</span></div>
+      </div>
+      <div class="sc empty rv">
+        <div class="sc-avatar" style="opacity:0.3;">❓</div>
+        <div class="sc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="sc-role" style="color:var(--gray);">Content Creator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.5rem;font-size:0.75rem;color:var(--neon);text-decoration:none;font-family:'Share Tech Mono',monospace;">→ подать заявку</a>
+      </div>
+      <div class="sc empty rv">
+        <div class="sc-avatar" style="opacity:0.3;">❓</div>
+        <div class="sc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="sc-role" style="color:var(--gray);">Content Creator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.5rem;font-size:0.75rem;color:var(--neon);text-decoration:none;font-family:'Share Tech Mono',monospace;">→ подать заявку</a>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="staff-cta">
+      <div class="staff-cta-title">Хочешь в команду?</div>
+      <div class="staff-cta-sub">Открыт набор в администрацию и контент-отдел.<br>Докажи, что ты достоин носить имя Venom Squad.</div>
+      <a href="recruitment.html" class="btn-red">⚡ Подать заявку</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">☠ VENOM SQUAD ☠</div>
+  <div class="foot-sub">© 2024 · Fear the Venom · Minecraft PvP Clan</div>
+</footer>
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+// leader particles
+const lcp=document.getElementById('lcp');
+for(let i=0;i<12;i++){
+  const p=document.createElement('div');p.className='lc-p';
+  const size=2+Math.random()*4;
+  p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;bottom:-10px;animation-duration:${3+Math.random()*4}s;animation-delay:${-Math.random()*6}s;opacity:${0.3+Math.random()*0.4};`;
+  lcp.appendChild(p);
+}
+// reveal
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);}),{threshold:0.07});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+// WebGL bg
+const bgc=document.getElementById('bgc');const gl=bgc.getContext('webgl');let W,H;
+function rsz(){W=bgc.width=window.innerWidth;H=bgc.height=window.innerHeight;if(gl)gl.viewport(0,0,W,H);}rsz();window.addEventListener('resize',rsz);
+if(gl){const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);gl_PointSize=2.0;}`;const fs=`precision mediump float;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;gl_FragColor=vec4(1.,.0,.2,(1.-length(c)*2.)*.4);}`;function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);const N=80,pos=new Float32Array(N*2),vel=new Float32Array(N*2);for(let i=0;i<N;i++){pos[i*2]=Math.random()*2-1;pos[i*2+1]=Math.random()*2-1;vel[i*2]=(Math.random()-.5)*.0004;vel[i*2+1]=(Math.random()-.5)*.0004;}const buf=gl.createBuffer();const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);(function loop(){for(let i=0;i<N;i++){pos[i*2]+=vel[i*2];pos[i*2+1]+=vel[i*2+1];if(Math.abs(pos[i*2])>1)vel[i*2]*=-1;if(Math.abs(pos[i*2+1])>1)vel[i*2+1]*=-1;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,N);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>

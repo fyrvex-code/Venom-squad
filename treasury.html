@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Казна — VENOM SQUAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--black:#020202;--card:#0c0c0c;--border:#1c1c1c;--neon:#ff0033;--glow:rgba(255,0,51,0.6);--glow2:rgba(255,0,51,0.15);--white:#fff;--gray:#666;--light:#aaa;--gold:#ffd700;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#050505;}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),#660011);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(2,2,2,0.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,0,51,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.25;}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--neon);text-decoration:none;letter-spacing:3px;text-shadow:0 0 20px var(--glow);}
+.skull-spin{animation:skp 2.5s ease-in-out infinite;display:inline-block;}
+@keyframes skp{0%,100%{transform:scale(1);}50%{transform:scale(1.15) rotate(-5deg);filter:drop-shadow(0 0 10px var(--neon));}}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.4rem 0.7rem;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--neon);transition:all 0.25s;}
+.nav-links a:hover::after,.nav-links a.active::after{left:20%;right:20%;}
+.nav-links a:hover{color:var(--white);}.nav-links a.active{color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--neon);}
+.mob{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(2,2,2,0.98);flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;z-index:999;}
+.mob.open{display:flex;}
+.mob a{color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:3px;padding:0.75rem 2rem;border:1px solid rgba(255,0,51,0.15);border-radius:4px;width:80%;text-align:center;transition:all 0.3s;}
+.mob a:hover{border-color:var(--neon);color:var(--neon);}
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgr{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(180,0,0,0.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+.page-hero{position:relative;z-index:2;padding:8rem 2rem 4rem;text-align:center;}
+.ph-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:5px;color:var(--neon);text-transform:uppercase;margin-bottom:0.75rem;}
+.ph-eyebrow::before{content:'// ';}
+.ph-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5rem);line-height:1;
+  background:linear-gradient(180deg,#fff 0%,#ccc 40%,#888 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(150,0,0,0.6)) drop-shadow(0 8px 0 rgba(100,0,0,0.3));margin-bottom:1rem;}
+.ph-sub{color:var(--gray);font-size:0.9rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+.ph-line{width:200px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+
+.container{max-width:1000px;margin:0 auto;position:relative;z-index:2;}
+.section-pad{padding:4rem 2rem 6rem;}
+
+/* BALANCE HERO 3D */
+.balance-hero{
+  background:linear-gradient(145deg,#111008,#0a0905);
+  border:1px solid rgba(255,215,0,0.2);border-radius:16px;
+  padding:3rem;text-align:center;margin-bottom:3rem;
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+  box-shadow:0 20px 80px rgba(0,0,0,0.7),0 0 40px rgba(255,215,0,0.04);
+  animation:balance-glow 4s ease-in-out infinite;
+}
+@keyframes balance-glow{
+  0%,100%{box-shadow:0 20px 80px rgba(0,0,0,0.7),0 0 30px rgba(255,215,0,0.03);}
+  50%{box-shadow:0 20px 80px rgba(0,0,0,0.7),0 0 60px rgba(255,215,0,0.07);}
+}
+.balance-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.balance-hero::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(255,215,0,0.03),transparent 70%);pointer-events:none;}
+.bal-icon{font-size:3rem;margin-bottom:1rem;filter:drop-shadow(0 0 15px rgba(255,215,0,0.4));animation:gold-float 3s ease-in-out infinite;}
+@keyframes gold-float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.05);}}
+.bal-label{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gray);margin-bottom:0.75rem;}
+.bal-num{font-family:'Orbitron',monospace;font-size:4rem;font-weight:900;color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,0.5),0 0 60px rgba(255,215,0,0.2);line-height:1;margin-bottom:0.5rem;}
+.bal-currency{font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:3px;color:rgba(255,215,0,0.5);margin-bottom:2rem;}
+.bal-info{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;}
+.bi{text-align:center;padding:0 1.5rem;border-right:1px solid var(--border);}
+.bi:last-child{border-right:none;}
+.bi-num{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:700;color:var(--white);}
+.bi-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:0.2rem;}
+
+/* 3D MC GOLD BLOCK */
+.gold-block-scene{position:absolute;right:2rem;top:50%;transform:translateY(-50%);perspective:200px;pointer-events:none;}
+.gold-block{width:60px;height:60px;transform-style:preserve-3d;animation:gold-spin 8s linear infinite;}
+@keyframes gold-spin{from{transform:rotateX(20deg) rotateY(0deg);}to{transform:rotateX(20deg) rotateY(360deg);}}
+.gb{position:absolute;width:60px;height:60px;border:1px solid rgba(255,215,0,0.3);}
+.gb.ft{background:linear-gradient(135deg,#4a3800,#2a2000);transform:translateZ(30px);box-shadow:inset 0 0 15px rgba(255,215,0,0.1);}
+.gb.bk{background:linear-gradient(135deg,#3a2c00,#1e1800);transform:rotateY(180deg) translateZ(30px);}
+.gb.lt{background:linear-gradient(135deg,#3e3000,#221e00);transform:rotateY(-90deg) translateZ(30px);}
+.gb.rt{background:linear-gradient(135deg,#483800,#282200);transform:rotateY(90deg) translateZ(30px);}
+.gb.tp{background:linear-gradient(135deg,#ffd700,#cc9900);transform:rotateX(90deg) translateZ(30px);box-shadow:0 0 20px rgba(255,215,0,0.4);}
+.gb.bt{background:linear-gradient(135deg,#1e1600,#0e0c00);transform:rotateX(-90deg) translateZ(30px);}
+.gb::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 1px,transparent 1px,transparent 10px),repeating-linear-gradient(90deg,rgba(0,0,0,0.1) 0,rgba(0,0,0,0.1) 1px,transparent 1px,transparent 10px);}
+
+/* SEC LABEL */
+.sec-label{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);}
+.sec-label::before{content:'//';color:rgba(255,0,51,0.4);}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,0,51,0.3),transparent);}
+
+/* RULES GRID */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:3rem;}
+.rule-tile{
+  background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:8px;
+  padding:1.4rem;display:flex;gap:1rem;
+  transition:all 0.3s;opacity:0;transform:translateY(15px);
+}
+.rule-tile.vis{opacity:1;transform:translateY(0);}
+.rule-tile:hover{border-color:rgba(255,0,51,0.2);transform:translateX(4px);}
+.rt-num{font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:var(--neon);min-width:2.8rem;font-weight:700;filter:drop-shadow(0 0 4px rgba(255,0,51,0.3));}
+.rt-text{color:var(--light);font-size:0.88rem;line-height:1.65;}
+
+/* HISTORY TABLE */
+.tbl-wrap{background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto;margin-bottom:3rem;box-shadow:0 10px 40px rgba(0,0,0,0.4);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);padding:1rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);background:rgba(255,0,51,0.02);}
+.tbl td{padding:1rem 1.25rem;font-size:0.88rem;color:var(--light);border-bottom:1px solid rgba(255,255,255,0.025);transition:background 0.2s;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,0.015);}
+.s-in{color:#00ff88;}.s-out{color:var(--neon);}
+.sbadge{display:inline-block;padding:0.2rem 0.6rem;border-radius:2px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;}
+.sbadge-ok{background:rgba(0,255,136,0.1);color:#00ff88;border:1px solid rgba(0,255,136,0.2);}
+.sbadge-pend{background:rgba(255,165,0,0.1);color:#ffa500;border:1px solid rgba(255,165,0,0.2);}
+
+/* REQUEST BOX */
+.req-box{
+  background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:12px;
+  padding:2.5rem;position:relative;overflow:hidden;
+}
+.req-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+.req-box-title{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;margin-bottom:0.5rem;}
+.req-box-sub{color:var(--gray);font-size:0.88rem;margin-bottom:1.75rem;line-height:1.7;}
+.template-box{
+  background:#050505;border:1px solid var(--border);border-radius:6px;
+  padding:1.5rem;font-family:'Share Tech Mono',monospace;font-size:0.8rem;
+  color:var(--light);line-height:2.2;margin-bottom:1.25rem;position:relative;
+}
+.tpl-label{position:absolute;top:-0.65rem;left:1rem;background:#050505;padding:0 0.5rem;font-size:0.6rem;color:var(--gray);letter-spacing:2px;font-family:'Share Tech Mono',monospace;}
+.tpl-key{color:var(--neon);}
+.copy-btn{
+  background:transparent;border:1px solid var(--border);color:var(--gray);
+  font-family:'Share Tech Mono',monospace;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;
+  padding:0.6rem 1.25rem;border-radius:4px;cursor:pointer;transition:all 0.3s;
+}
+.copy-btn:hover{border-color:var(--neon);color:var(--neon);box-shadow:0 0 10px var(--glow2);}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,0,51,0.08);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);margin-bottom:0.5rem;letter-spacing:4px;}
+.foot-sub{color:var(--gray);font-size:0.7rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+
+@media(max-width:900px){.nav-links{display:none;}.burger{display:flex;}.gold-block-scene{display:none;}}
+@media(max-width:600px){.section-pad{padding:3rem 1.25rem 5rem;}.bal-num{font-size:3rem;}.bal-info{gap:1rem;}.bi{padding:0 0.75rem;}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div class="bgr"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><span class="skull-spin">☠</span> VENOM SQUAD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li><li><a href="rules.html">Правила</a></li>
+    <li><a href="staff.html">Персонал</a></li><li><a href="news.html">Новости</a></li>
+    <li><a href="recruitment.html">Набор</a></li><li><a href="treasury.html" class="active">Казна</a></li>
+    <li><a href="halloffame.html">Слава</a></li><li><a href="statistics.html">Статистика</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="index.html">Главная</a><a href="rules.html">Правила</a><a href="staff.html">Персонал</a>
+  <a href="news.html">Новости</a><a href="recruitment.html">Набор</a><a href="treasury.html">Казна</a>
+  <a href="halloffame.html">Слава</a><a href="statistics.html">Статистика</a><a href="gallery.html">Галерея</a>
+</div>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Финансы</div>
+  <h1 class="ph-title">Казна клана</h1>
+  <p class="ph-sub">Прозрачность · Ответственность · Доверие</p>
+  <div class="ph-line"></div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- BALANCE -->
+    <div class="balance-hero">
+      <div class="gold-block-scene">
+        <div class="gold-block">
+          <div class="gb ft"></div><div class="gb bk"></div><div class="gb lt"></div>
+          <div class="gb rt"></div><div class="gb tp"></div><div class="gb bt"></div>
+        </div>
+      </div>
+      <div class="bal-icon">💰</div>
+      <div class="bal-label">Текущий баланс казны</div>
+      <div class="bal-num">0</div>
+      <div class="bal-currency">DIAMOND · IN-GAME CURRENCY</div>
+      <div class="bal-info">
+        <div class="bi"><div class="bi-num">0</div><div class="bi-label">Поступило</div></div>
+        <div class="bi"><div class="bi-num">0</div><div class="bi-label">Потрачено</div></div>
+        <div class="bi"><div class="bi-num">0</div><div class="bi-label">Транзакций</div></div>
+        <div class="bi"><div class="bi-num">0</div><div class="bi-label">Вкладчиков</div></div>
+      </div>
+    </div>
+
+    <!-- RULES -->
+    <div class="sec-label">Правила казны</div>
+    <div class="rules-grid">
+      <div class="rule-tile rv"><span class="rt-num">14.1</span><span class="rt-text">Перед снятием средств оставить заявку в канале <strong style="color:var(--neon);">#запрос-на-казну</strong>.</span></div>
+      <div class="rule-tile rv"><span class="rt-num">14.2</span><span class="rt-text">Взносы в казну добровольны.</span></div>
+      <div class="rule-tile rv"><span class="rt-num">14.3</span><span class="rt-text">Средства используются только в интересах клана.</span></div>
+      <div class="rule-tile rv"><span class="rt-num">14.4</span><span class="rt-text">Снимать деньги вправе только лидер и назначенные им лица.</span></div>
+      <div class="rule-tile rv"><span class="rt-num">14.5</span><span class="rt-text">Запрещено использовать казну в личных целях.</span></div>
+      <div class="rule-tile rv"><span class="rt-num">14.6</span><span class="rt-text">Любое снятие согласовывается с администрацией.</span></div>
+      <div class="rule-tile rv"><span class="rt-num">14.7</span><span class="rt-text">Попытка кражи средств = исключение + Blacklist.</span></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="sec-label">История транзакций</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Дата</th><th>Тип</th><th>Сумма</th><th>Цель</th><th>Ответственный</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr>
+            <td colspan="6" style="text-align:center;padding:4rem 2rem;color:var(--gray);">
+              <div style="font-size:2.5rem;margin-bottom:1rem;filter:grayscale(0.5);">💎</div>
+              <div style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:2px;">// ИСТОРИЯ ПУСТА — КАЗНА ОЖИДАЕТ ПЕРВЫХ ОПЕРАЦИЙ</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- REQUEST -->
+    <div class="sec-label">Запрос на средства</div>
+    <div class="req-box">
+      <div class="req-box-title">💰 Как запросить средства</div>
+      <div class="req-box-sub">Заполни шаблон и отправь в канал <strong style="color:var(--neon);">#запрос-на-казну</strong> в Discord. Все запросы рассматриваются лидером лично.</div>
+      <div class="template-box">
+        <div class="tpl-label">ШАБЛОН ЗАЯВКИ</div>
+        <span class="tpl-key">Ник:</span> [твой ник в клане]<br>
+        <span class="tpl-key">Сумма:</span> [необходимая сумма]<br>
+        <span class="tpl-key">Цель:</span> [на что нужны средства]<br>
+        <span class="tpl-key">Обоснование:</span> [почему это нужно клану]<br>
+        <span class="tpl-key">Срок возврата:</span> [если применимо]
+      </div>
+      <button class="copy-btn" id="copyBtn">⎘ Копировать шаблон</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">☠ VENOM SQUAD ☠</div>
+  <div class="foot-sub">© 2024 · Fear the Venom · Minecraft PvP Clan</div>
+</footer>
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+document.getElementById('copyBtn').addEventListener('click',function(){
+  navigator.clipboard.writeText('Ник: [твой ник в клане]\nСумма: [необходимая сумма]\nЦель: [на что нужны средства]\nОбоснование: [почему это нужно клану]\nСрок возврата: [если применимо]');
+  this.textContent='✓ Скопировано!';this.style.borderColor='#00ff88';this.style.color='#00ff88';
+  setTimeout(()=>{this.textContent='⎘ Копировать шаблон';this.style.borderColor='';this.style.color='';},2000);
+});
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);}),{threshold:0.07});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+const bgc=document.getElementById('bgc');const gl=bgc.getContext('webgl');let W,H;
+function rsz(){W=bgc.width=window.innerWidth;H=bgc.height=window.innerHeight;if(gl)gl.viewport(0,0,W,H);}rsz();window.addEventListener('resize',rsz);
+if(gl){const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);gl_PointSize=2.0;}`;const fs=`precision mediump float;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;gl_FragColor=vec4(1.,.0,.2,(1.-length(c)*2.)*.4);}`;function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);const N=80,pos=new Float32Array(N*2),vel=new Float32Array(N*2);for(let i=0;i<N;i++){pos[i*2]=Math.random()*2-1;pos[i*2+1]=Math.random()*2-1;vel[i*2]=(Math.random()-.5)*.0004;vel[i*2+1]=(Math.random()-.5)*.0004;}const buf=gl.createBuffer();const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);(function loop(){for(let i=0;i<N;i++){pos[i*2]+=vel[i*2];pos[i*2+1]+=vel[i*2+1];if(Math.abs(pos[i*2])>1)vel[i*2]*=-1;if(Math.abs(pos[i*2+1])>1)vel[i*2+1]*=-1;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,N);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>

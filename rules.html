@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Правила — VENOM SQUAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--black:#020202;--card:#0c0c0c;--border:#1c1c1c;--neon:#ff0033;--glow:rgba(255,0,51,0.6);--glow2:rgba(255,0,51,0.15);--white:#fff;--gray:#666;--light:#aaa;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#050505;}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),#660011);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(2,2,2,0.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,0,51,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.25;}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--neon);text-decoration:none;letter-spacing:3px;text-shadow:0 0 20px var(--glow);}
+.skull-spin{animation:skp 2.5s ease-in-out infinite;display:inline-block;}
+@keyframes skp{0%,100%{transform:scale(1) rotate(0deg);}50%{transform:scale(1.15) rotate(-5deg);filter:drop-shadow(0 0 10px var(--neon));}}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.4rem 0.7rem;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--neon);transition:all 0.25s;}
+.nav-links a:hover::after,.nav-links a.active::after{left:20%;right:20%;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a.active{color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--neon);}
+.mob{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(2,2,2,0.98);flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;z-index:999;}
+.mob.open{display:flex;}
+.mob a{color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:3px;padding:0.75rem 2rem;border:1px solid rgba(255,0,51,0.15);border-radius:4px;width:80%;text-align:center;transition:all 0.3s;}
+.mob a:hover{border-color:var(--neon);color:var(--neon);}
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgr{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(180,0,0,0.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+/* PAGE HERO */
+.page-hero{position:relative;z-index:2;padding:8rem 2rem 4rem;text-align:center;background:linear-gradient(180deg,rgba(180,0,0,0.04),transparent);}
+.ph-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:5px;color:var(--neon);text-transform:uppercase;margin-bottom:0.75rem;}
+.ph-eyebrow::before{content:'// ';}
+.ph-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5rem);line-height:1;
+  background:linear-gradient(180deg,#fff 0%,#ccc 40%,#888 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(150,0,0,0.6)) drop-shadow(0 8px 0 rgba(100,0,0,0.3));
+  margin-bottom:1rem;}
+.ph-sub{color:var(--gray);font-size:0.9rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+.ph-line{width:200px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+
+/* CONTAINER */
+.container{max-width:860px;margin:0 auto;position:relative;z-index:2;}
+.section-pad{padding:4rem 2rem 6rem;}
+
+/* SEARCH 3D */
+.search-wrap{position:relative;margin-bottom:2.5rem;perspective:400px;}
+.search-3d{
+  background:linear-gradient(145deg,#131313,#0a0a0a);
+  border:1px solid rgba(255,0,51,0.15);border-radius:8px;
+  padding:1rem 1.25rem 1rem 3.5rem;
+  color:var(--white);font-family:'Share Tech Mono',monospace;font-size:0.95rem;
+  width:100%;outline:none;transition:all 0.3s;
+  box-shadow:0 8px 32px rgba(0,0,0,0.5),0 1px 0 rgba(255,255,255,0.03) inset;
+}
+.search-3d:focus{border-color:rgba(255,0,51,0.5);box-shadow:0 0 0 3px rgba(255,0,51,0.08),0 8px 32px rgba(0,0,0,0.5);}
+.search-icon{position:absolute;left:1.2rem;top:50%;transform:translateY(-50%);color:var(--neon);font-size:1rem;pointer-events:none;filter:drop-shadow(0 0 6px var(--neon));}
+.search-clear{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);color:var(--gray);cursor:pointer;font-size:1.1rem;display:none;transition:color 0.2s;}
+.search-clear:hover{color:var(--neon);}
+.search-count{text-align:center;font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--gray);letter-spacing:2px;margin-top:0.5rem;min-height:1.2em;}
+
+/* ACCORDION 3D */
+.acc{
+  background:linear-gradient(145deg,#111,#0a0a0a);
+  border:1px solid var(--border);border-radius:10px;
+  margin-bottom:0.75rem;overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s;
+  transform-style:preserve-3d;
+  transform:translateZ(0);
+}
+.acc:hover{border-color:rgba(255,0,51,0.15);}
+.acc.open{
+  border-color:rgba(255,0,51,0.25);
+  box-shadow:0 10px 40px rgba(0,0,0,0.5),0 0 20px rgba(255,0,51,0.05);
+}
+.acc.hidden{display:none;}
+.acc-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.4rem;cursor:pointer;user-select:none;gap:1rem;
+  position:relative;
+}
+.acc-head::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,0,51,0.3),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.acc.open .acc-head::before{opacity:1;}
+.acc-left{display:flex;align-items:center;gap:0.9rem;}
+.acc-emoji{
+  font-size:1.15rem;
+  filter:drop-shadow(0 0 6px rgba(255,0,51,0.3));
+  transition:transform 0.3s;
+}
+.acc.open .acc-emoji{transform:scale(1.2) rotate(-5deg);}
+.acc-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:1.5px;text-transform:uppercase;}
+.acc-arr{
+  color:var(--gray);font-size:0.8rem;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),color 0.3s;
+  flex-shrink:0;
+}
+.acc.open .acc-arr{transform:rotate(180deg);color:var(--neon);}
+
+/* accordion body */
+.acc-body{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1);}
+.acc.open .acc-body{max-height:2000px;}
+.acc-inner{padding:0 1.4rem 1.4rem;}
+
+/* rule rows */
+.rule-row{
+  display:flex;gap:0.75rem;align-items:flex-start;
+  padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.025);
+  transition:background 0.2s;
+}
+.rule-row:last-child{border-bottom:none;}
+.rule-row:hover{background:rgba(255,0,51,0.02);margin:0 -0.5rem;padding-left:0.5rem;padding-right:0.5rem;border-radius:4px;}
+.rule-num{
+  font-family:'Share Tech Mono',monospace;font-size:0.68rem;
+  color:var(--neon);min-width:2.8rem;font-weight:700;
+  padding-top:0.2rem;
+  filter:drop-shadow(0 0 4px rgba(255,0,51,0.3));
+}
+.rule-text{color:var(--light);font-size:0.88rem;line-height:1.75;}
+.rule-text mark{background:rgba(255,0,51,0.2);color:var(--neon);border-radius:2px;padding:0 2px;-webkit-text-fill-color:var(--neon);}
+
+/* 3D MC block decoration */
+.deco-block{
+  position:absolute;right:-60px;top:50%;
+  transform:translateY(-50%) rotateX(20deg) rotateY(-30deg);
+  width:50px;height:50px;transform-style:preserve-3d;
+  animation:deco-spin 15s linear infinite;
+  opacity:0.3;
+  pointer-events:none;
+}
+@keyframes deco-spin{from{transform:translateY(-50%) rotateX(20deg) rotateY(0deg);}to{transform:translateY(-50%) rotateX(20deg) rotateY(360deg);}}
+.deco-block .df{position:absolute;width:50px;height:50px;border:1px solid rgba(255,0,0,0.2);}
+.df.ft{background:rgba(100,0,0,0.4);transform:translateZ(25px);}
+.df.bk{background:rgba(80,0,0,0.3);transform:rotateY(180deg) translateZ(25px);}
+.df.lt{background:rgba(60,0,0,0.35);transform:rotateY(-90deg) translateZ(25px);}
+.df.rt{background:rgba(90,0,0,0.35);transform:rotateY(90deg) translateZ(25px);}
+.df.tp{background:rgba(120,0,0,0.5);transform:rotateX(90deg) translateZ(25px);box-shadow:inset 0 0 20px rgba(255,0,0,0.3);}
+.df.bt{background:rgba(40,0,0,0.3);transform:rotateX(-90deg) translateZ(25px);}
+
+.no-res{text-align:center;padding:4rem;color:var(--gray);}
+.no-res-icon{font-size:3rem;margin-bottom:1rem;filter:grayscale(1);}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,0,51,0.08);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);margin-bottom:0.5rem;letter-spacing:4px;}
+.foot-sub{color:var(--gray);font-size:0.7rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+
+@media(max-width:900px){.nav-links{display:none;}.burger{display:flex;}}
+@media(max-width:600px){.section-pad{padding:3rem 1.25rem 5rem;}.deco-block{display:none;}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div class="bgr"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><span class="skull-spin">☠</span> VENOM SQUAD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li><li><a href="rules.html" class="active">Правила</a></li>
+    <li><a href="staff.html">Персонал</a></li><li><a href="news.html">Новости</a></li>
+    <li><a href="recruitment.html">Набор</a></li><li><a href="treasury.html">Казна</a></li>
+    <li><a href="halloffame.html">Слава</a></li><li><a href="statistics.html">Статистика</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="index.html">Главная</a><a href="rules.html">Правила</a><a href="staff.html">Персонал</a>
+  <a href="news.html">Новости</a><a href="recruitment.html">Набор</a><a href="treasury.html">Казна</a>
+  <a href="halloffame.html">Слава</a><a href="statistics.html">Статистика</a><a href="gallery.html">Галерея</a>
+</div>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Venom Squad</div>
+  <h1 class="ph-title">Правила клана</h1>
+  <p class="ph-sub">16 разделов · Обязательно к прочтению</p>
+  <div class="ph-line"></div>
+</div>
+
+<section class="section-pad">
+  <div class="container" style="position:relative;">
+
+    <!-- 3D deco block -->
+    <div class="deco-block">
+      <div class="df ft"></div><div class="df bk"></div><div class="df lt"></div>
+      <div class="df rt"></div><div class="df tp"></div><div class="df bt"></div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <span class="search-icon">⚔</span>
+      <input class="search-3d" id="si" type="text" placeholder="Поиск по правилам...">
+      <span class="search-clear" id="sc">✕</span>
+    </div>
+    <div class="search-count" id="cnt"></div>
+    <br>
+
+    <div id="acc">
+
+      <div class="acc" data-k="общение уважение мат оскорбление спор">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">💬</span><span class="acc-title">Общение и уважение</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">1.1</span><span class="rule-text">Уважайте участников.</span></div>
+          <div class="rule-row"><span class="rule-num">1.2</span><span class="rule-text">Мат разрешён без оскорблений.</span></div>
+          <div class="rule-row"><span class="rule-num">1.3</span><span class="rule-text">Запрещены оскорбления, провокации, травля и конфликты.</span></div>
+          <div class="rule-row"><span class="rule-num">1.4</span><span class="rule-text">Запрещены оскорбления, угрозы, унижение и неуважение к администрации и персоналу.</span></div>
+          <div class="rule-row"><span class="rule-num">1.5</span><span class="rule-text">Споры решаются через администрацию.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="спам реклама флуд ссылки лгбт упоминания">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">📢</span><span class="acc-title">Спам и реклама</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">2.1</span><span class="rule-text">Запрещены спам, флуд, реклама, массовые упоминания и вредоносные ссылки.</span></div>
+          <div class="rule-row"><span class="rule-num">2.2</span><span class="rule-text">Личные ссылки допускаются с разрешения администрации.</span></div>
+          <div class="rule-row"><span class="rule-num">2.3</span><span class="rule-text">Запрещено использование ЛГБТ-символики.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="голос канал крик шум музыка микрофон саундпад">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">🎙</span><span class="acc-title">Голосовые каналы</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">3.1</span><span class="rule-text">Запрещены крики, шум, музыка через микрофон и саундпады.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="мод клиент чит макрос визуал pulse шейдер ресурспак">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">⚙</span><span class="acc-title">Модификации и клиенты</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">4.1</span><span class="rule-text">Разрешены только визуалы.</span></div>
+          <div class="rule-row"><span class="rule-num">4.2</span><span class="rule-text">Разрешены Pulse Client, Enough Visuals, Really Visuals, шейдеры, ресурспаки и другие визуальные моды.</span></div>
+          <div class="rule-row"><span class="rule-num">4.3</span><span class="rule-text">Любые моды, читы, макросы и программы, дающие преимущество, запрещены.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="конфликт спор администрация спокойно">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">⚠</span><span class="acc-title">Конфликты</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">5.1</span><span class="rule-text">Конфликты должны решаться спокойно.</span></div>
+          <div class="rule-row"><span class="rule-num">5.2</span><span class="rule-text">При серьёзных спорах обращайтесь к администрации.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="аккаунт обход наказание спам выдача">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">👥</span><span class="acc-title">Дополнительные аккаунты</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">6.1</span><span class="rule-text">Дополнительные аккаунты разрешены.</span></div>
+          <div class="rule-row"><span class="rule-num">6.2</span><span class="rule-text">Запрещены обход наказаний, повторная подача заявки, спам и выдача себя за других.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="предательство слив шпионаж враг blacklist исключение">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">☠</span><span class="acc-title">Предательство клана</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">7.1</span><span class="rule-text">Запрещены слив информации, помощь врагам, шпионаж и вред клану.</span></div>
+          <div class="rule-row"><span class="rule-num">7.2</span><span class="rule-text">Наказание — исключение и Blacklist.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="активность отсутствие исключение отпуск учёба работа">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">📆</span><span class="acc-title">Активность</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">8.1</span><span class="rule-text">Отсутствие более 14 дней без предупреждения может привести к исключению.</span></div>
+          <div class="rule-row"><span class="rule-num">8.2</span><span class="rule-text">Исключения: отпуск, учёба, работа и другие причины.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="соклановец воровство обман гриферство pvp согласие">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">🤝</span><span class="acc-title">Соклановцы</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">9.1</span><span class="rule-text">Запрещены воровство, обман, гриферство и вред соклановцам.</span></div>
+          <div class="rule-row"><span class="rule-num">9.2</span><span class="rule-text">Дружеские PvP разрешены по согласию.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="pvp поведение токсичность репутация провокация унижение">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">⚔</span><span class="acc-title">Поведение в PvP</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">10.1</span><span class="rule-text">Участники обязаны поддерживать репутацию клана.</span></div>
+          <div class="rule-row"><span class="rule-num">10.2</span><span class="rule-text">Запрещены токсичность, провокации, унижение игроков и действия, вредящие репутации Venom Squad.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="взаимопомощь помощь pvp мероприятие">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">🛡</span><span class="acc-title">Взаимопомощь</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">11.1</span><span class="rule-text">Во время PvP и мероприятий участники обязаны помогать друг другу.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="обязанность discord правило активность лидер администрация">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">📋</span><span class="acc-title">Обязанности участников</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">12.1</span><span class="rule-text">Discord обязателен.</span></div>
+          <div class="rule-row"><span class="rule-num">12.2</span><span class="rule-text">Соблюдение правил клана и игровых серверов обязательно.</span></div>
+          <div class="rule-row"><span class="rule-num">12.3</span><span class="rule-text">Выполнение указаний лидера и администрации обязательно.</span></div>
+          <div class="rule-row"><span class="rule-num">12.4</span><span class="rule-text">Участники обязаны поддерживать активность и репутацию клана.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="проверка лидер администрация вина сервер игнорирование">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">🔎</span><span class="acc-title">Проверки</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">13.1</span><span class="rule-text">Участник обязан пройти проверку по требованию лидера или администрации.</span></div>
+          <div class="rule-row"><span class="rule-num">13.2</span><span class="rule-text">Отказ от проверки, выход с сервера, игнорирование требований администрации или попытка скрыть нарушения приравниваются к признанию вины.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="казна деньги средства взнос кража заявка снятие лидер">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">💰</span><span class="acc-title">Казна клана</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">14.1</span><span class="rule-text">Перед снятием средств необходимо оставить заявку в канале запрос-на-казну в категории Minecraft.</span></div>
+          <div class="rule-row"><span class="rule-num">14.2</span><span class="rule-text">Взносы добровольны.</span></div>
+          <div class="rule-row"><span class="rule-num">14.3</span><span class="rule-text">Средства используются в интересах клана.</span></div>
+          <div class="rule-row"><span class="rule-num">14.4</span><span class="rule-text">Снимать деньги имеют право только лидер и назначенные лица.</span></div>
+          <div class="rule-row"><span class="rule-num">14.5</span><span class="rule-text">Запрещено использовать средства казны в личных целях.</span></div>
+          <div class="rule-row"><span class="rule-num">14.6</span><span class="rule-text">Любое снятие средств согласовывается с администрацией.</span></div>
+          <div class="rule-row"><span class="rule-num">14.7</span><span class="rule-text">Попытка кражи средств может повлечь исключение и Blacklist.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="наказание предупреждение мут исключение blacklist бан ограничение">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">🔨</span><span class="acc-title">Наказания</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">15.1</span><span class="rule-text">Возможные наказания: <span style="color:var(--neon);">Предупреждение · Мут · Ограничение доступа · Исключение · Blacklist · Бан</span></span></div>
+          <div class="rule-row"><span class="rule-num">15.2</span><span class="rule-text">За серьёзные нарушения наказание может быть выдано без предупреждения.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc" data-k="администрация решение лидер права обязательно">
+        <div class="acc-head">
+          <div class="acc-left"><span class="acc-emoji">👑</span><span class="acc-title">Администрация</span></div>
+          <span class="acc-arr">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="rule-row"><span class="rule-num">16.1</span><span class="rule-text">Решения администрации обязательны.</span></div>
+          <div class="rule-row"><span class="rule-num">16.2</span><span class="rule-text">Администрация вправе принимать решения в интересах клана.</span></div>
+          <div class="rule-row"><span class="rule-num">16.3</span><span class="rule-text">Окончательное решение остаётся за лидером.</span></div>
+        </div></div>
+      </div>
+
+    </div>
+    <div class="no-res" id="nr" style="display:none;"><div class="no-res-icon">🔍</div><div>Ничего не найдено</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">☠ VENOM SQUAD ☠</div>
+  <div class="foot-sub">© 2024 · Fear the Venom · Minecraft PvP Clan</div>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+
+// Accordion
+const items=[...document.querySelectorAll('.acc')];
+items.forEach(item=>{
+  item.querySelector('.acc-head').addEventListener('click',()=>{
+    const was=item.classList.contains('open');
+    items.forEach(i=>i.classList.remove('open'));
+    if(!was)item.classList.add('open');
+  });
+});
+
+// Search
+const si=document.getElementById('si'),sc=document.getElementById('sc'),cnt=document.getElementById('cnt'),nr=document.getElementById('nr');
+si.addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  sc.style.display=q?'block':'none';
+  let vis=0;
+  items.forEach(item=>{
+    const txt=item.textContent.toLowerCase();
+    const show=!q||txt.includes(q);
+    item.classList.toggle('hidden',!show);
+    if(show){
+      vis++;
+      if(q){
+        item.classList.add('open');
+        item.querySelectorAll('.rule-text').forEach(el=>{
+          const raw=el.textContent;
+          const re=new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+          el.innerHTML=raw.replace(re,'<mark>$1</mark>');
+        });
+      } else {
+        item.classList.remove('open');
+        item.querySelectorAll('.rule-text').forEach(el=>{ el.innerHTML=el.textContent; });
+      }
+    }
+  });
+  cnt.textContent=q?`Найдено разделов: ${vis}`:'';
+  nr.style.display=vis===0?'block':'none';
+});
+sc.addEventListener('click',()=>{ si.value=''; si.dispatchEvent(new Event('input')); si.focus(); });
+
+// WebGL bg
+const bgc=document.getElementById('bgc');
+const gl=bgc.getContext('webgl');
+let W,H;
+function rsz(){W=bgc.width=window.innerWidth;H=bgc.height=window.innerHeight;if(gl)gl.viewport(0,0,W,H);}
+rsz();window.addEventListener('resize',rsz);
+if(gl){
+  const vs2=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);gl_PointSize=2.0;}`;
+  const fs2=`precision mediump float;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;gl_FragColor=vec4(1.,.0,.2,(1.-length(c)*2.)*.45);}`;
+  function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}
+  const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs2));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs2));gl.linkProgram(pr);gl.useProgram(pr);
+  const N=80,pos=new Float32Array(N*2),vel=new Float32Array(N*2);
+  for(let i=0;i<N;i++){pos[i*2]=Math.random()*2-1;pos[i*2+1]=Math.random()*2-1;vel[i*2]=(Math.random()-.5)*.0004;vel[i*2+1]=(Math.random()-.5)*.0004;}
+  const buf=gl.createBuffer();const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  (function loop(){
+    for(let i=0;i<N;i++){pos[i*2]+=vel[i*2];pos[i*2+1]+=vel[i*2+1];if(Math.abs(pos[i*2])>1)vel[i*2]*=-1;if(Math.abs(pos[i*2+1])>1)vel[i*2+1]*=-1;}
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);
+    gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,N);
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>

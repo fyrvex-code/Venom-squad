@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Статистика — VENOM SQUAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--black:#020202;--card:#0c0c0c;--border:#1c1c1c;--neon:#ff0033;--glow:rgba(255,0,51,0.6);--glow2:rgba(255,0,51,0.15);--white:#fff;--gray:#666;--light:#aaa;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#050505;}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),#660011);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(2,2,2,0.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,0,51,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.25;}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--neon);text-decoration:none;letter-spacing:3px;text-shadow:0 0 20px var(--glow);}
+.skull-spin{animation:skp 2.5s ease-in-out infinite;display:inline-block;}
+@keyframes skp{0%,100%{transform:scale(1);}50%{transform:scale(1.15) rotate(-5deg);filter:drop-shadow(0 0 10px var(--neon));}}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.4rem 0.7rem;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--neon);transition:all 0.25s;}
+.nav-links a:hover::after,.nav-links a.active::after{left:20%;right:20%;}
+.nav-links a:hover{color:var(--white);}.nav-links a.active{color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--neon);}
+.mob{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(2,2,2,0.98);flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;z-index:999;}
+.mob.open{display:flex;}
+.mob a{color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:3px;padding:0.75rem 2rem;border:1px solid rgba(255,0,51,0.15);border-radius:4px;width:80%;text-align:center;transition:all 0.3s;}
+.mob a:hover{border-color:var(--neon);color:var(--neon);}
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgr{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(180,0,0,0.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+.page-hero{position:relative;z-index:2;padding:8rem 2rem 4rem;text-align:center;}
+.ph-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:5px;color:var(--neon);text-transform:uppercase;margin-bottom:0.75rem;}
+.ph-eyebrow::before{content:'// ';}
+.ph-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5rem);line-height:1;
+  background:linear-gradient(180deg,#fff 0%,#ccc 40%,#888 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(150,0,0,0.6)) drop-shadow(0 8px 0 rgba(100,0,0,0.3));margin-bottom:1rem;}
+.ph-sub{color:var(--gray);font-size:0.9rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+.ph-line{width:200px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+
+.container{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.section-pad{padding:4rem 2rem 6rem;}
+.sec-label{display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);}
+.sec-label::before{content:'//';color:rgba(255,0,51,0.4);}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,0,51,0.3),transparent);}
+
+/* BIG STATS 3D */
+.big-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:3.5rem;perspective:600px;}
+.bsc{
+  background:linear-gradient(145deg,#131313,#090909);
+  border:1px solid var(--border);border-radius:10px;padding:2rem 1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  transform-style:preserve-3d;
+  opacity:0;transform:translateY(25px) rotateX(10deg);
+}
+.bsc.vis{opacity:1;transform:translateY(0) rotateX(0);}
+.bsc:hover{transform:translateY(-6px) rotateX(-5deg) rotateY(3deg);border-color:rgba(255,0,51,0.25);box-shadow:0 15px 50px rgba(0,0,0,0.5),0 0 20px rgba(255,0,51,0.06);}
+.bsc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+.bsc-icon{font-size:1.4rem;margin-bottom:0.6rem;filter:drop-shadow(0 0 6px rgba(255,0,51,0.3));}
+.bsc-num{font-family:'Orbitron',monospace;font-size:2.4rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);line-height:1;margin-bottom:0.2rem;}
+.bsc-label{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;}
+/* 3d bottom face */
+.bsc-depth{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(180deg,rgba(180,0,0,0.2),transparent);transform:rotateX(-90deg) translateY(2px);transform-origin:bottom;}
+
+/* MEMBER LIST */
+.member-list{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:3.5rem;}
+.mr{
+  background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:8px;
+  padding:1.25rem 1.5rem;
+  display:grid;grid-template-columns:2.5rem 1fr auto auto;
+  gap:1.25rem;align-items:center;
+  transition:all 0.3s;
+  opacity:0;transform:translateX(-20px);
+  position:relative;overflow:hidden;
+}
+.mr.vis{opacity:1;transform:translateX(0);}
+.mr:hover{border-color:rgba(255,0,51,0.2);transform:translateX(4px);}
+.mr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--neon),transparent);opacity:0;transition:opacity 0.3s;}
+.mr:hover::before{opacity:1;}
+.mr-rank{font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--gray);font-weight:700;}
+.mr-info{}
+.mr-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;letter-spacing:1px;text-transform:uppercase;}
+.mr-since{font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--gray);margin-top:0.1rem;}
+.mr-role{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px;}
+.role-ldr{background:rgba(255,0,51,0.1);color:var(--neon);border:1px solid rgba(255,0,51,0.2);}
+.role-mod{background:rgba(255,100,0,0.1);color:#ff6400;border:1px solid rgba(255,100,0,0.2);}
+.role-mbr{background:rgba(255,255,255,0.04);color:var(--gray);border:1px solid var(--border);}
+.mr-dot{width:8px;height:8px;border-radius:50%;animation:dot-pulse 2s ease-in-out infinite;}
+@keyframes dot-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+
+/* CHARTS ROW */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3.5rem;}
+.chart-card{background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:12px;padding:2rem;box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+.chart-title{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:1.75rem;}
+
+/* 3D Bar Chart */
+.bar-chart-3d{display:flex;align-items:flex-end;gap:0.6rem;height:130px;padding-bottom:0.5rem;perspective:200px;}
+.bar-item-3d{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem;transform-style:preserve-3d;}
+.bar-3d{
+  width:100%;border-radius:4px 4px 0 0;
+  position:relative;overflow:hidden;
+  min-height:4px;transition:height 1.2s cubic-bezier(0.34,1.56,0.64,1);
+  background:linear-gradient(180deg,var(--neon) 0%,rgba(180,0,0,0.6) 100%);
+  box-shadow:0 0 10px rgba(255,0,51,0.2);
+}
+.bar-3d::after{content:'';position:absolute;top:0;left:0;width:30%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.1),transparent);}
+.bar-side{width:6px;position:absolute;right:-6px;top:0;bottom:0;background:rgba(150,0,0,0.5);transform:rotateY(90deg) translateZ(-3px);transform-origin:left;}
+.bar-label{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase;text-align:center;}
+.bar-val{font-family:'Orbitron',monospace;font-size:0.65rem;color:var(--neon);font-weight:700;}
+
+/* Donut */
+.donut-wrap{position:relative;width:140px;height:140px;margin:0 auto 1.5rem;}
+.donut-svg{transform:rotate(-90deg);}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.dc-num{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--neon);}
+.dc-sub{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase;}
+.legend{display:flex;flex-direction:column;gap:0.4rem;}
+.li{display:flex;align-items:center;gap:0.6rem;font-size:0.8rem;color:var(--light);}
+.li-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* APP TABLE */
+.tbl-wrap{background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto;margin-bottom:3rem;box-shadow:0 10px 40px rgba(0,0,0,0.4);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);padding:1rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);background:rgba(255,0,51,0.02);}
+.tbl td{padding:1rem 1.25rem;font-size:0.88rem;color:var(--light);border-bottom:1px solid rgba(255,255,255,0.025);transition:background 0.2s;}
+.tbl tr:hover td{background:rgba(255,255,255,0.015);}
+.tbl tr:last-child td{border-bottom:none;}
+.app-badge{display:inline-block;padding:0.2rem 0.6rem;border-radius:2px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;}
+.ab-ok{background:rgba(0,255,136,0.1);color:#00ff88;border:1px solid rgba(0,255,136,0.2);}
+.ab-no{background:rgba(255,0,51,0.1);color:var(--neon);border:1px solid rgba(255,0,51,0.2);}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,0,51,0.08);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);margin-bottom:0.5rem;letter-spacing:4px;}
+.foot-sub{color:var(--gray);font-size:0.7rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+
+@media(max-width:900px){.nav-links{display:none;}.burger{display:flex;}.charts-row{grid-template-columns:1fr;}.mr{grid-template-columns:2rem 1fr auto;}}
+@media(max-width:600px){.section-pad{padding:3rem 1.25rem 5rem;}.big-stats{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div class="bgr"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><span class="skull-spin">☠</span> VENOM SQUAD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li><li><a href="rules.html">Правила</a></li>
+    <li><a href="staff.html">Персонал</a></li><li><a href="news.html">Новости</a></li>
+    <li><a href="recruitment.html">Набор</a></li><li><a href="treasury.html">Казна</a></li>
+    <li><a href="halloffame.html">Слава</a></li><li><a href="statistics.html" class="active">Статистика</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="index.html">Главная</a><a href="rules.html">Правила</a><a href="staff.html">Персонал</a>
+  <a href="news.html">Новости</a><a href="recruitment.html">Набор</a><a href="treasury.html">Казна</a>
+  <a href="halloffame.html">Слава</a><a href="statistics.html">Статистика</a><a href="gallery.html">Галерея</a>
+</div>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Данные</div>
+  <h1 class="ph-title">Статистика</h1>
+  <p class="ph-sub">Все цифры Venom Squad в одном месте</p>
+  <div class="ph-line"></div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- BIG STATS -->
+    <div class="sec-label">Общая статистика</div>
+    <div class="big-stats">
+      <div class="bsc rv"><div class="bsc-icon">👥</div><div class="bsc-num" data-t="3">0</div><div class="bsc-label">Участников</div></div>
+      <div class="bsc rv"><div class="bsc-icon">⚔️</div><div class="bsc-num" data-t="0">0</div><div class="bsc-label">Побед в PvP</div></div>
+      <div class="bsc rv"><div class="bsc-icon">🎯</div><div class="bsc-num" data-t="0">0</div><div class="bsc-label">Матчей</div></div>
+      <div class="bsc rv"><div class="bsc-icon">📋</div><div class="bsc-num" data-t="6">0</div><div class="bsc-label">Заявок подано</div></div>
+      <div class="bsc rv"><div class="bsc-icon">✅</div><div class="bsc-num" data-t="3">0</div><div class="bsc-label">Принято</div></div>
+      <div class="bsc rv"><div class="bsc-icon">❌</div><div class="bsc-num" data-t="3">0</div><div class="bsc-label">Отклонено</div></div>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="sec-label">Участники клана</div>
+    <div class="member-list">
+      <div class="mr rv">
+        <div class="mr-rank">#1</div>
+        <div class="mr-info"><div class="mr-name">Лидер</div><div class="mr-since">// Основатель клана</div></div>
+        <div class="mr-role role-ldr">Глава</div>
+        <div class="mr-dot" style="background:#00ff88;box-shadow:0 0 6px #00ff88;"></div>
+      </div>
+      <div class="mr rv">
+        <div class="mr-rank">#2</div>
+        <div class="mr-info"><div class="mr-name">Участник #2</div><div class="mr-since">// Дек 2024</div></div>
+        <div class="mr-role role-mod">Модератор</div>
+        <div class="mr-dot" style="background:#00ff88;box-shadow:0 0 6px #00ff88;animation-delay:0.5s;"></div>
+      </div>
+      <div class="mr rv">
+        <div class="mr-rank">#3</div>
+        <div class="mr-info"><div class="mr-name">Участник #3</div><div class="mr-since">// Дек 2024</div></div>
+        <div class="mr-role role-mbr">Участник</div>
+        <div class="mr-dot" style="background:#ffa500;box-shadow:0 0 6px #ffa500;animation-delay:1s;"></div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="sec-label">Графики</div>
+    <div class="charts-row">
+      <!-- 3D BAR CHART -->
+      <div class="chart-card">
+        <div class="chart-title">// Заявки по неделям</div>
+        <div class="bar-chart-3d" id="barChart">
+          <div class="bar-item-3d">
+            <div class="bar-val">2</div>
+            <div class="bar-3d" data-h="65" style="height:4px;"></div>
+            <div class="bar-label">Нед 1</div>
+          </div>
+          <div class="bar-item-3d">
+            <div class="bar-val">3</div>
+            <div class="bar-3d" data-h="100" style="height:4px;"></div>
+            <div class="bar-label">Нед 2</div>
+          </div>
+          <div class="bar-item-3d">
+            <div class="bar-val">1</div>
+            <div class="bar-3d" data-h="33" style="height:4px;"></div>
+            <div class="bar-label">Нед 3</div>
+          </div>
+          <div class="bar-item-3d">
+            <div class="bar-val">0</div>
+            <div class="bar-3d" data-h="0" style="height:4px;"></div>
+            <div class="bar-label">Нед 4</div>
+          </div>
+        </div>
+      </div>
+      <!-- DONUT -->
+      <div class="chart-card">
+        <div class="chart-title">// Результат заявок</div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#1a1a1a" stroke-width="14"/>
+            <circle id="da" cx="70" cy="70" r="52" fill="none" stroke="#00ff88" stroke-width="14" stroke-dasharray="0 327" stroke-linecap="round"/>
+            <circle id="dr" cx="70" cy="70" r="52" fill="none" stroke="#ff0033" stroke-width="14" stroke-dasharray="0 327" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center"><div class="dc-num">6</div><div class="dc-sub">Всего</div></div>
+        </div>
+        <div class="legend">
+          <div class="li"><div class="li-dot" style="background:#00ff88;box-shadow:0 0 6px #00ff8855;"></div>Принято: 3 (50%)</div>
+          <div class="li"><div class="li-dot" style="background:#ff0033;box-shadow:0 0 6px #ff003355;"></div>Отклонено: 3 (50%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP TABLE -->
+    <div class="sec-label">Таблица заявок</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Ник</th><th>Дата</th><th>Рассмотрел</th><th>Решение</th><th>Причина отказа</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;">Участник A</td><td>Дек 2024</td><td>Лидер</td><td><span class="app-badge ab-ok">Принят</span></td><td style="color:var(--gray);">—</td></tr>
+          <tr><td>2</td><td style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;">Участник B</td><td>Дек 2024</td><td>Лидер</td><td><span class="app-badge ab-ok">Принят</span></td><td style="color:var(--gray);">—</td></tr>
+          <tr><td>3</td><td style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;">Участник C</td><td>Дек 2024</td><td>Лидер</td><td><span class="app-badge ab-ok">Принят</span></td><td style="color:var(--gray);">—</td></tr>
+          <tr><td>4</td><td style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;">Заявитель D</td><td>Дек 2024</td><td>Лидер</td><td><span class="app-badge ab-no">Отклонён</span></td><td style="color:var(--gray);">Не соответствует требованиям</td></tr>
+          <tr><td>5</td><td style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;">Заявитель E</td><td>Дек 2024</td><td>Лидер</td><td><span class="app-badge ab-no">Отклонён</span></td><td style="color:var(--gray);">Плохая репутация</td></tr>
+          <tr><td>6</td><td style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;">Заявитель F</td><td>Дек 2024</td><td>Лидер</td><td><span class="app-badge ab-no">Отклонён</span></td><td style="color:var(--gray);">Не прошёл проверку</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">☠ VENOM SQUAD ☠</div>
+  <div class="foot-sub">© 2024 · Fear the Venom · Minecraft PvP Clan</div>
+</footer>
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+
+// counters
+const numObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const t=+e.target.dataset.t;let s=0;const iv=setInterval(()=>{s+=Math.max(1,t/30);if(s>=t){e.target.textContent=t;clearInterval(iv);}else e.target.textContent=Math.floor(s);},40);numObs.unobserve(e.target);});},{threshold:0.5});
+document.querySelectorAll('.bsc-num[data-t]').forEach(n=>numObs.observe(n));
+
+// bar chart
+const barObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar-3d').forEach(b=>{b.style.height=(b.dataset.h/100*110)+'px';});barObs.unobserve(e.target);}});},{threshold:0.3});
+barObs.observe(document.getElementById('barChart'));
+
+// donut
+const dObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const c=2*Math.PI*52;const a=c/2;const da=document.getElementById('da');const dr=document.getElementById('dr');da.style.transition='stroke-dasharray 1.2s ease';dr.style.transition='stroke-dasharray 1.2s ease,stroke-dashoffset 1.2s ease';setTimeout(()=>{da.setAttribute('stroke-dasharray',`${a} ${c-a}`);dr.setAttribute('stroke-dasharray',`${a} ${c-a}`);dr.setAttribute('stroke-dashoffset',`${-a}`);},100);dObs.unobserve(e.target);}});},{threshold:0.3});
+dObs.observe(document.querySelector('.donut-wrap'));
+
+// reveal
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);}),{threshold:0.07});
+document.querySelectorAll('.rv,.bsc,.mr').forEach(el=>ro.observe(el));
+
+// WebGL bg
+const bgc=document.getElementById('bgc');const gl=bgc.getContext('webgl');let W,H;
+function rsz(){W=bgc.width=window.innerWidth;H=bgc.height=window.innerHeight;if(gl)gl.viewport(0,0,W,H);}rsz();window.addEventListener('resize',rsz);
+if(gl){const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);gl_PointSize=2.0;}`;const fs=`precision mediump float;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;gl_FragColor=vec4(1.,.0,.2,(1.-length(c)*2.)*.4);}`;function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);const N=80,pos=new Float32Array(N*2),vel=new Float32Array(N*2);for(let i=0;i<N;i++){pos[i*2]=Math.random()*2-1;pos[i*2+1]=Math.random()*2-1;vel[i*2]=(Math.random()-.5)*.0004;vel[i*2+1]=(Math.random()-.5)*.0004;}const buf=gl.createBuffer();const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);(function loop(){for(let i=0;i<N;i++){pos[i*2]+=vel[i*2];pos[i*2+1]+=vel[i*2+1];if(Math.abs(pos[i*2])>1)vel[i*2]*=-1;if(Math.abs(pos[i*2+1])>1)vel[i*2+1]*=-1;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,N);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>

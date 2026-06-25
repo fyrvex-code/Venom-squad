@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Доска Славы — VENOM SQUAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--black:#020202;--card:#0c0c0c;--border:#1c1c1c;--neon:#ff0033;--glow:rgba(255,0,51,0.6);--glow2:rgba(255,0,51,0.15);--white:#fff;--gray:#666;--light:#aaa;--gold:#ffd700;--silver:#c0c0c0;--bronze:#cd7f32;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#050505;}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),#660011);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(2,2,2,0.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,0,51,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.25;}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--neon);text-decoration:none;letter-spacing:3px;text-shadow:0 0 20px var(--glow);}
+.skull-spin{animation:skp 2.5s ease-in-out infinite;display:inline-block;}
+@keyframes skp{0%,100%{transform:scale(1);}50%{transform:scale(1.15) rotate(-5deg);filter:drop-shadow(0 0 10px var(--neon));}}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.4rem 0.7rem;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--neon);transition:all 0.25s;}
+.nav-links a:hover::after,.nav-links a.active::after{left:20%;right:20%;}
+.nav-links a:hover{color:var(--white);}.nav-links a.active{color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--neon);}
+.mob{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(2,2,2,0.98);flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;z-index:999;}
+.mob.open{display:flex;}
+.mob a{color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:3px;padding:0.75rem 2rem;border:1px solid rgba(255,0,51,0.15);border-radius:4px;width:80%;text-align:center;transition:all 0.3s;}
+.mob a:hover{border-color:var(--neon);color:var(--neon);}
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgr{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(130,80,0,0.05) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 50% 0%,rgba(180,0,0,0.05) 0%,transparent 50%);pointer-events:none;z-index:0;}
+
+.page-hero{position:relative;z-index:2;padding:8rem 2rem 4rem;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,215,0,0.04) 0%,transparent 60%);}
+.ph-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:0.75rem;}
+.ph-eyebrow::before{content:'// ';}
+.ph-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5rem);line-height:1;
+  background:linear-gradient(135deg,#fff 30%,var(--gold) 70%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(100,60,0,0.8)) drop-shadow(0 8px 0 rgba(80,40,0,0.4));margin-bottom:1rem;}
+.ph-sub{color:var(--gray);font-size:0.9rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+.ph-line{width:200px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+
+.container{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.section-pad{padding:4rem 2rem 6rem;}
+.sec-label{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);}
+.sec-label::before{content:'//';color:rgba(255,0,51,0.4);}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,0,51,0.3),transparent);}
+
+/* ── 3D PODIUM ── */
+.podium-section{perspective:800px;margin-bottom:5rem;}
+.podium-3d{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:1.5rem;padding:2rem 0;
+  transform-style:preserve-3d;
+  animation:podium-tilt 8s ease-in-out infinite;
+}
+@keyframes podium-tilt{0%,100%{transform:rotateX(2deg) rotateY(-1deg);}50%{transform:rotateX(-1deg) rotateY(1deg);}}
+.podium-item{display:flex;flex-direction:column;align-items:center;gap:0;}
+
+/* player card */
+.pp{
+  background:linear-gradient(145deg,#131313,#0a0a0a);
+  border-radius:12px;padding:1.75rem 2rem;text-align:center;
+  width:200px;position:relative;overflow:hidden;
+  transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  opacity:0;transform:translateY(40px) scale(0.9);
+}
+.pp.vis{opacity:1;transform:translateY(0) scale(1);}
+.pp:hover{transform:translateY(-10px) scale(1.03) rotateX(-5deg);}
+.pp::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);transform:skewX(-20deg);transition:left 0.6s;}
+.pp:hover::after{left:120%;}
+.pp.gold-card{border:1px solid rgba(255,215,0,0.4);box-shadow:0 0 40px rgba(255,215,0,0.1),0 15px 50px rgba(0,0,0,0.6);}
+.pp.silver-card{border:1px solid rgba(192,192,192,0.25);box-shadow:0 15px 50px rgba(0,0,0,0.5);}
+.pp.bronze-card{border:1px solid rgba(205,127,50,0.25);box-shadow:0 15px 50px rgba(0,0,0,0.4);}
+.pp::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.pp.gold-card::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.pp.silver-card::before{background:linear-gradient(90deg,transparent,var(--silver),transparent);}
+.pp.bronze-card::before{background:linear-gradient(90deg,transparent,var(--bronze),transparent);}
+.pp-medal{font-size:1.8rem;margin-bottom:0.5rem;filter:drop-shadow(0 0 10px currentColor);}
+.pp-avatar{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  background:linear-gradient(145deg,#0d0000,#1a0000);
+  position:relative;
+}
+.pp.gold-card .pp-avatar{border:1px solid rgba(255,215,0,0.4);box-shadow:0 0 20px rgba(255,215,0,0.15);}
+.pp.silver-card .pp-avatar{border:1px solid rgba(192,192,192,0.3);}
+.pp.bronze-card .pp-avatar{border:1px solid rgba(205,127,50,0.3);}
+/* rotating ring on first place */
+.pp-ring{position:absolute;inset:-5px;border-radius:50%;border:1px dashed rgba(255,215,0,0.3);animation:pp-ring-spin 5s linear infinite;}
+@keyframes pp-ring-spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.pp-name{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;}
+.pp-stat{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;}
+.pp.gold-card .pp-stat{color:var(--gold);text-shadow:0 0 15px rgba(255,215,0,0.5);}
+.pp.silver-card .pp-stat{color:var(--silver);}
+.pp.bronze-card .pp-stat{color:var(--bronze);}
+.pp-stat-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:0.2rem;}
+
+/* 3D podium base */
+.podium-base{
+  border-radius:8px 8px 0 0;width:170px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-weight:900;
+  position:relative;
+  transform-style:preserve-3d;
+}
+.podium-base::before{content:'';position:absolute;bottom:-6px;left:4px;right:-4px;border-radius:0 0 4px 4px;z-index:-1;}
+.pb-gold{height:110px;background:linear-gradient(180deg,rgba(255,215,0,0.2),rgba(255,215,0,0.05));border:1px solid rgba(255,215,0,0.2);border-bottom:none;color:rgba(255,215,0,0.3);font-size:3rem;}
+.pb-gold::before{background:rgba(100,80,0,0.3);}
+.pb-silver{height:75px;background:linear-gradient(180deg,rgba(192,192,192,0.12),rgba(192,192,192,0.03));border:1px solid rgba(192,192,192,0.15);border-bottom:none;color:rgba(192,192,192,0.2);font-size:2.5rem;}
+.pb-bronze{height:55px;background:linear-gradient(180deg,rgba(205,127,50,0.12),rgba(205,127,50,0.03));border:1px solid rgba(205,127,50,0.15);border-bottom:none;color:rgba(205,127,50,0.2);font-size:2rem;}
+
+/* ── LEADERBOARD ── */
+.lb-wrap{background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:4rem;box-shadow:0 10px 40px rgba(0,0,0,0.4);}
+.lb-table{width:100%;border-collapse:collapse;}
+.lb-table th{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);padding:1rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);}
+.lb-table td{padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.025);font-size:0.88rem;color:var(--light);transition:background 0.2s;}
+.lb-table tr:hover td{background:rgba(255,255,255,0.015);}
+.lb-table tr:last-child td{border-bottom:none;}
+.rank-cell{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;width:3rem;}
+.rank-1{color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,0.4);}
+.rank-2{color:var(--silver);}
+.rank-3{color:var(--bronze);}
+.rank-x{color:var(--gray);}
+.player-name{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.bar-wrap{display:flex;align-items:center;gap:0.75rem;}
+.bar-bg{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--neon),rgba(180,0,0,0.5));border-radius:2px;transition:width 1.2s ease;}
+
+/* ── CONTENT CREATORS ── */
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:4rem;}
+.cc-card{
+  background:linear-gradient(145deg,#0d0d14,#080810);
+  border:1px solid var(--border);border-radius:12px;
+  padding:2rem;text-align:center;
+  transition:all 0.35s cubic-bezier(0.175,0.885,0.32,1.275);
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(20px);
+}
+.cc-card.vis{opacity:1;transform:translateY(0);}
+.cc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#00b4ff,transparent);opacity:0;transition:opacity 0.3s;}
+.cc-card:hover{border-color:rgba(0,180,255,0.2);transform:translateY(-6px) rotateX(-3deg);box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 20px rgba(0,180,255,0.05);}
+.cc-card:hover::before{opacity:1;}
+.cc-avatar{font-size:3rem;margin-bottom:1rem;filter:drop-shadow(0 0 8px rgba(0,180,255,0.3));}
+.cc-name{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;}
+.cc-role{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:3px;color:#00b4ff;text-transform:uppercase;margin-bottom:1.25rem;}
+.cc-stats{display:flex;gap:1rem;justify-content:center;}
+.ccs{text-align:center;}
+.ccs-num{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;}
+.ccs-lbl{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:1px;color:var(--gray);text-transform:uppercase;}
+
+/* ── AWARDS ── */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.award{
+  background:linear-gradient(145deg,#111,#0a0a0a);border:1px solid var(--border);border-radius:10px;
+  padding:1.75rem;text-align:center;
+  transition:all 0.3s;opacity:0;transform:scale(0.95);
+}
+.award.vis{opacity:1;transform:scale(1);}
+.award:hover{border-color:rgba(255,0,51,0.2);transform:scale(1.03) translateY(-3px);box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+.award-icon{font-size:2.2rem;margin-bottom:0.75rem;filter:drop-shadow(0 0 8px rgba(255,215,0,0.3));}
+.award-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.3rem;}
+.award-sub{font-size:0.78rem;color:var(--gray);margin-bottom:0.75rem;}
+.award-holder{font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--neon);opacity:0.6;}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,0,51,0.08);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);margin-bottom:0.5rem;letter-spacing:4px;}
+.foot-sub{color:var(--gray);font-size:0.7rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+
+@media(max-width:900px){.nav-links{display:none;}.burger{display:flex;}.podium-3d{flex-direction:column;align-items:center;}.podium-base{display:none;}.pp{width:100%;max-width:300px;}}
+@media(max-width:600px){.section-pad{padding:3rem 1.25rem 5rem;}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div class="bgr"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><span class="skull-spin">☠</span> VENOM SQUAD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li><li><a href="rules.html">Правила</a></li>
+    <li><a href="staff.html">Персонал</a></li><li><a href="news.html">Новости</a></li>
+    <li><a href="recruitment.html">Набор</a></li><li><a href="treasury.html">Казна</a></li>
+    <li><a href="halloffame.html" class="active">Слава</a></li><li><a href="statistics.html">Статистика</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="index.html">Главная</a><a href="rules.html">Правила</a><a href="staff.html">Персонал</a>
+  <a href="news.html">Новости</a><a href="recruitment.html">Набор</a><a href="treasury.html">Казна</a>
+  <a href="halloffame.html">Слава</a><a href="statistics.html">Статистика</a><a href="gallery.html">Галерея</a>
+</div>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">🏆 Hall of Fame</div>
+  <h1 class="ph-title">Доска Славы</h1>
+  <p class="ph-sub">Лучшие игроки и контент-мейкеры Venom Squad</p>
+  <div class="ph-line"></div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- PODIUM -->
+    <div class="sec-label">Лучшие игроки — PvP</div>
+    <div class="podium-section">
+      <div class="podium-3d">
+        <!-- 2nd -->
+        <div class="podium-item">
+          <div class="pp silver-card rv" style="transition-delay:0.1s">
+            <div class="pp-medal">🥈</div>
+            <div class="pp-avatar"><div class="pp-ring" style="display:none"></div>⚔️</div>
+            <div class="pp-name">Игрок #2</div>
+            <div class="pp-stat">—</div>
+            <div class="pp-stat-label">Убийств</div>
+          </div>
+          <div class="podium-base pb-silver">2</div>
+        </div>
+        <!-- 1st -->
+        <div class="podium-item">
+          <div class="pp gold-card rv" style="transition-delay:0s">
+            <div class="pp-medal">👑</div>
+            <div class="pp-avatar"><div class="pp-ring"></div>💀</div>
+            <div class="pp-name">Лидер</div>
+            <div class="pp-stat">—</div>
+            <div class="pp-stat-label">Убийств</div>
+          </div>
+          <div class="podium-base pb-gold">1</div>
+        </div>
+        <!-- 3rd -->
+        <div class="podium-item">
+          <div class="pp bronze-card rv" style="transition-delay:0.2s">
+            <div class="pp-medal">🥉</div>
+            <div class="pp-avatar"><div class="pp-ring" style="display:none"></div>🛡️</div>
+            <div class="pp-name">Игрок #3</div>
+            <div class="pp-stat">—</div>
+            <div class="pp-stat-label">Убийств</div>
+          </div>
+          <div class="podium-base pb-bronze">3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="sec-label">Таблица лидеров</div>
+    <div class="lb-wrap">
+      <table class="lb-table">
+        <thead><tr><th>#</th><th>Игрок</th><th>Убийств</th><th>Смертей</th><th>K/D</th><th>Побед</th><th>Рейтинг</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="rank-cell rank-1">1</td>
+            <td><span class="player-name">Лидер</span></td>
+            <td>—</td><td>—</td><td>—</td><td>—</td>
+            <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--neon)">MAX</span></div></td>
+          </tr>
+          <tr>
+            <td class="rank-cell rank-2">2</td>
+            <td><span class="player-name">Игрок #2</span></td>
+            <td>—</td><td>—</td><td>—</td><td>—</td>
+            <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--gray)">—</span></div></td>
+          </tr>
+          <tr>
+            <td class="rank-cell rank-3">3</td>
+            <td><span class="player-name">Игрок #3</span></td>
+            <td>—</td><td>—</td><td>—</td><td>—</td>
+            <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--gray)">—</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONTENT CREATORS -->
+    <div class="sec-label">Лучшие контент-мейкеры</div>
+    <div class="cc-grid">
+      <div class="cc-card rv">
+        <div class="cc-avatar">🎬</div>
+        <div class="cc-name">Контент #1</div>
+        <div class="cc-role">Content Creator</div>
+        <div class="cc-stats">
+          <div class="ccs"><div class="ccs-num">—</div><div class="ccs-lbl">Видео</div></div>
+          <div class="ccs"><div class="ccs-num">—</div><div class="ccs-lbl">Просмотры</div></div>
+          <div class="ccs"><div class="ccs-num">—</div><div class="ccs-lbl">Подписчики</div></div>
+        </div>
+      </div>
+      <div class="cc-card rv" style="opacity:0.35;border-style:dashed;">
+        <div class="cc-avatar" style="filter:grayscale(1);">❓</div>
+        <div class="cc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="cc-role" style="color:var(--gray);">Content Creator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.75rem;font-family:'Share Tech Mono',monospace;font-size:0.72rem;color:var(--neon);text-decoration:none;">→ стать контент-мейкером</a>
+      </div>
+      <div class="cc-card rv" style="opacity:0.35;border-style:dashed;">
+        <div class="cc-avatar" style="filter:grayscale(1);">❓</div>
+        <div class="cc-name" style="color:var(--gray);">Вакансия</div>
+        <div class="cc-role" style="color:var(--gray);">Content Creator</div>
+        <a href="recruitment.html" style="display:inline-block;margin-top:0.75rem;font-family:'Share Tech Mono',monospace;font-size:0.72rem;color:var(--neon);text-decoration:none;">→ стать контент-мейкером</a>
+      </div>
+    </div>
+
+    <!-- AWARDS -->
+    <div class="sec-label">Особые награды</div>
+    <div class="awards-grid">
+      <div class="award rv"><div class="award-icon">⚡</div><div class="award-title">Самый быстрый</div><div class="award-sub">Наивысший K/D за месяц</div><div class="award-holder">— Не определён —</div></div>
+      <div class="award rv"><div class="award-icon">🛡️</div><div class="award-title">Защитник клана</div><div class="award-sub">Больше всех защитил соклановцев</div><div class="award-holder">— Не определён —</div></div>
+      <div class="award rv"><div class="award-icon">🌟</div><div class="award-title">MVP месяца</div><div class="award-sub">Лучший вклад в развитие клана</div><div class="award-holder">— Не определён —</div></div>
+      <div class="award rv"><div class="award-icon">☠️</div><div class="award-title">Страх серверов</div><div class="award-sub">Наибольший страх у противников</div><div class="award-holder">— Не определён —</div></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">☠ VENOM SQUAD ☠</div>
+  <div class="foot-sub">© 2024 · Fear the Venom · Minecraft PvP Clan</div>
+</footer>
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*100);}),{threshold:0.07});
+document.querySelectorAll('.rv,.cc-card,.award').forEach(el=>ro.observe(el));
+const bgc=document.getElementById('bgc');const gl=bgc.getContext('webgl');let W,H;
+function rsz(){W=bgc.width=window.innerWidth;H=bgc.height=window.innerHeight;if(gl)gl.viewport(0,0,W,H);}rsz();window.addEventListener('resize',rsz);
+if(gl){const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);gl_PointSize=2.0;}`;const fs=`precision mediump float;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;gl_FragColor=vec4(1.,.0,.2,(1.-length(c)*2.)*.4);}`;function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);const N=80,pos=new Float32Array(N*2),vel=new Float32Array(N*2);for(let i=0;i<N;i++){pos[i*2]=Math.random()*2-1;pos[i*2+1]=Math.random()*2-1;vel[i*2]=(Math.random()-.5)*.0004;vel[i*2+1]=(Math.random()-.5)*.0004;}const buf=gl.createBuffer();const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);(function loop(){for(let i=0;i<N;i++){pos[i*2]+=vel[i*2];pos[i*2+1]+=vel[i*2+1];if(Math.abs(pos[i*2])>1)vel[i*2]*=-1;if(Math.abs(pos[i*2+1])>1)vel[i*2+1]*=-1;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,N);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>

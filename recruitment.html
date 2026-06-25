@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Набор — VENOM SQUAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--black:#020202;--card:#0c0c0c;--border:#1c1c1c;--neon:#ff0033;--glow:rgba(255,0,51,0.6);--glow2:rgba(255,0,51,0.15);--white:#fff;--gray:#666;--light:#aaa;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#050505;}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),#660011);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;background:rgba(2,2,2,0.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,0,51,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.25;}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;color:var(--neon);text-decoration:none;letter-spacing:3px;text-shadow:0 0 20px var(--glow);}
+.skull-spin{animation:skp 2.5s ease-in-out infinite;display:inline-block;}
+@keyframes skp{0%,100%{transform:scale(1);}50%{transform:scale(1.15) rotate(-5deg);filter:drop-shadow(0 0 10px var(--neon));}}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.4rem 0.7rem;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--neon);transition:all 0.25s;}
+.nav-links a:hover::after,.nav-links a.active::after{left:20%;right:20%;}
+.nav-links a:hover{color:var(--white);}.nav-links a.active{color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--neon);}
+.mob{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(2,2,2,0.98);flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;z-index:999;}
+.mob.open{display:flex;}
+.mob a{color:var(--white);text-decoration:none;font-family:'Orbitron',monospace;font-size:0.9rem;letter-spacing:3px;padding:0.75rem 2rem;border:1px solid rgba(255,0,51,0.15);border-radius:4px;width:80%;text-align:center;transition:all 0.3s;}
+.mob a:hover{border-color:var(--neon);color:var(--neon);}
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgr{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 50% at 50% -10%,rgba(180,0,0,0.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+.page-hero{position:relative;z-index:2;padding:8rem 2rem 4rem;text-align:center;background:linear-gradient(180deg,rgba(180,0,0,0.05),transparent);}
+.ph-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:5px;color:var(--neon);text-transform:uppercase;margin-bottom:0.75rem;}
+.ph-eyebrow::before{content:'// ';}
+.ph-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5rem);line-height:1;
+  background:linear-gradient(180deg,#fff 0%,#ccc 40%,#888 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(150,0,0,0.6)) drop-shadow(0 8px 0 rgba(100,0,0,0.3));margin-bottom:1rem;}
+.ph-sub{color:var(--gray);font-size:0.9rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+.ph-line{width:200px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+
+.container{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.section-pad{padding:4rem 2rem 6rem;}
+
+/* STATS BAR */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  margin-bottom:3rem;
+  background:linear-gradient(145deg,#0e0e0e,#080808);
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+.sb{padding:1.75rem;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden;}
+.sb:last-child{border-right:none;}
+.sb::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:0.5;}
+.sb-num{font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);line-height:1;}
+.sb-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:0.3rem;}
+
+/* TABS */
+.tabs{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:3rem;}
+.tab-btn{flex:1;padding:1rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;background:transparent;border:none;color:var(--gray);cursor:pointer;transition:all 0.3s;border-right:1px solid var(--border);}
+.tab-btn:last-child{border-right:none;}
+.tab-btn.active{background:rgba(255,0,51,0.08);color:var(--neon);text-shadow:0 0 8px var(--glow);}
+.tab-content{display:none;}.tab-content.active{display:block;}
+
+/* REQ GRID */
+.req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:3rem;}
+.req-card{
+  background:linear-gradient(145deg,#111,#0a0a0a);
+  border:1px solid var(--border);border-radius:8px;
+  padding:1.4rem;display:flex;align-items:flex-start;gap:1rem;
+  transition:all 0.3s;
+  opacity:0;transform:translateX(-15px);
+}
+.req-card.vis{opacity:1;transform:translateX(0);}
+.req-card:hover{border-color:rgba(255,0,51,0.2);transform:translateX(4px);}
+.req-check{
+  width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--neon);display:flex;align-items:center;justify-content:center;
+  color:var(--neon);font-size:0.7rem;flex-shrink:0;margin-top:2px;
+  box-shadow:0 0 8px var(--glow2);
+  animation:check-pulse 3s ease-in-out infinite;
+}
+@keyframes check-pulse{0%,100%{box-shadow:0 0 6px var(--glow2);}50%{box-shadow:0 0 14px rgba(255,0,51,0.3);}}
+.req-title{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:0.9rem;margin-bottom:0.25rem;}
+.req-text{color:var(--light);font-size:0.85rem;line-height:1.6;}
+
+/* STEPS */
+.steps{margin-bottom:3rem;}
+.step{
+  display:flex;gap:2rem;align-items:flex-start;
+  padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,0.03);
+  opacity:0;transform:translateY(15px);
+}
+.step.vis{opacity:1;transform:translateY(0);}
+.step:last-child{border-bottom:none;}
+.step-num{
+  width:50px;height:50px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(145deg,#1a0000,#0d0000);
+  border:1px solid rgba(255,0,51,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;color:var(--neon);
+  box-shadow:0 0 15px var(--glow2);
+  position:relative;
+}
+.step-num::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px dashed rgba(255,0,51,0.15);animation:step-ring 4s linear infinite;}
+@keyframes step-ring{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.step-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.4rem;}
+.step-text{color:var(--light);font-size:0.88rem;line-height:1.7;}
+
+/* DISCORD BLOCK */
+.discord-block{
+  background:linear-gradient(145deg,#0d0d1a,#080810);
+  border:1px solid rgba(88,101,242,0.2);border-radius:12px;
+  padding:3rem;text-align:center;margin-top:3rem;
+  position:relative;overflow:hidden;
+}
+.discord-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#5865f2,transparent);}
+.db-title{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;margin-bottom:0.75rem;}
+.db-text{color:var(--light);font-size:0.9rem;line-height:1.8;margin-bottom:2rem;}
+.btn-discord{display:inline-block;background:linear-gradient(135deg,#5865f2,#4752c4);color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;box-shadow:0 4px 20px rgba(88,101,242,0.4);transition:all 0.3s;margin:0.4rem;}
+.btn-discord:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(88,101,242,0.6);}
+.btn-red{display:inline-block;background:linear-gradient(135deg,#ff0033,#cc0022);color:#000;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;padding:0.9rem 2.5rem;border-radius:4px;text-decoration:none;box-shadow:0 4px 20px rgba(255,0,51,0.4);transition:all 0.3s;margin:0.4rem;}
+.btn-red:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(255,0,51,0.6);}
+
+/* section label */
+.sec-label{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);}
+.sec-label::before{content:'//';color:rgba(255,0,51,0.4);}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,0,51,0.3),transparent);}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,0,51,0.08);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px var(--glow);margin-bottom:0.5rem;letter-spacing:4px;}
+.foot-sub{color:var(--gray);font-size:0.7rem;font-family:'Share Tech Mono',monospace;letter-spacing:2px;}
+
+@media(max-width:900px){.nav-links{display:none;}.burger{display:flex;}.tabs{flex-direction:column;}.stats-bar{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.section-pad{padding:3rem 1.25rem 5rem;}.step{flex-direction:column;gap:1rem;}.discord-block{padding:2rem 1.25rem;}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div class="bgr"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><span class="skull-spin">☠</span> VENOM SQUAD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li><li><a href="rules.html">Правила</a></li>
+    <li><a href="staff.html">Персонал</a></li><li><a href="news.html">Новости</a></li>
+    <li><a href="recruitment.html" class="active">Набор</a></li><li><a href="treasury.html">Казна</a></li>
+    <li><a href="halloffame.html">Слава</a></li><li><a href="statistics.html">Статистика</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob" id="mob">
+  <a href="index.html">Главная</a><a href="rules.html">Правила</a><a href="staff.html">Персонал</a>
+  <a href="news.html">Новости</a><a href="recruitment.html">Набор</a><a href="treasury.html">Казна</a>
+  <a href="halloffame.html">Слава</a><a href="statistics.html">Статистика</a><a href="gallery.html">Галерея</a>
+</div>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Присоединяйся</div>
+  <h1 class="ph-title">Набор в клан</h1>
+  <p class="ph-sub">Докажи, что достоин носить имя Venom Squad</p>
+  <div class="ph-line"></div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="stats-bar">
+      <div class="sb"><div class="sb-num">3</div><div class="sb-label">Участников</div></div>
+      <div class="sb"><div class="sb-num">6</div><div class="sb-label">Заявок</div></div>
+      <div class="sb"><div class="sb-num">3</div><div class="sb-label">Принято</div></div>
+      <div class="sb"><div class="sb-num">3</div><div class="sb-label">Отклонено</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="members">⚔ В клан</button>
+      <button class="tab-btn" data-tab="admin">👑 В администрацию</button>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="tab-content active" id="tab-members">
+      <div class="sec-label">Требования</div>
+      <div class="req-grid" id="req-members">
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Discord</div><div class="req-text">Аккаунт Discord обязателен для участия в клане.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Minecraft аккаунт</div><div class="req-text">Любой аккаунт Minecraft для игры на серверах.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Знание правил</div><div class="req-text">Обязательное ознакомление и соблюдение всех правил клана.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Активность</div><div class="req-text">Регулярное участие в жизни клана и Discord.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Уважение</div><div class="req-text">Уважение к участникам, администрации и персоналу.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Честная игра</div><div class="req-text">Запрещены читы и программы, дающие преимущество.</div></div></div>
+      </div>
+      <div class="sec-label">Как вступить</div>
+      <div class="steps" id="steps-members">
+        <div class="step rv"><div class="step-num">1</div><div><div class="step-title">Вступи на Discord</div><div class="step-text">Зайди на наш Discord-сервер по кнопке ниже и прими правила.</div></div></div>
+        <div class="step rv"><div class="step-num">2</div><div><div class="step-title">Прочти правила</div><div class="step-text">Ознакомься со всеми 16 разделами правил клана на сайте.</div></div></div>
+        <div class="step rv"><div class="step-num">3</div><div><div class="step-title">Подай заявку</div><div class="step-text">Найди канал #подача-заявки и заполни шаблон честно и полностью.</div></div></div>
+        <div class="step rv"><div class="step-num">4</div><div><div class="step-title">Ожидай решения</div><div class="step-text">Администрация рассмотрит заявку. При необходимости свяжемся для уточнений.</div></div></div>
+        <div class="step rv"><div class="step-num">5</div><div><div class="step-title">Проверка</div><div class="step-text">Часть заявок проходит дополнительное игровое тестирование.</div></div></div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="tab-content" id="tab-admin">
+      <div class="sec-label">Требования для администрации</div>
+      <div class="req-grid" id="req-admin">
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Участник клана</div><div class="req-text">Необходимо сначала быть принятым как обычный участник.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Минимум 2 недели</div><div class="req-text">Не менее двух недель активного участия в клане.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Чистая история</div><div class="req-text">Отсутствие предупреждений и нарушений правил.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Высокая активность</div><div class="req-text">Ежедневное присутствие в Discord и клановых событиях.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Навыки модерации</div><div class="req-text">Умение решать конфликты, сохранять нейтралитет.</div></div></div>
+        <div class="req-card rv"><div class="req-check">✓</div><div><div class="req-title">Рекомендация</div><div class="req-text">Рекомендация от действующего члена администрации.</div></div></div>
+      </div>
+      <div class="sec-label">Как попасть в администрацию</div>
+      <div class="steps" id="steps-admin">
+        <div class="step rv"><div class="step-num">1</div><div><div class="step-title">Стань участником</div><div class="step-text">Вступи в клан и заработай доверие команды.</div></div></div>
+        <div class="step rv"><div class="step-num">2</div><div><div class="step-title">Проявляй себя</div><div class="step-text">Помогай другим, будь активен, поддерживай порядок самостоятельно.</div></div></div>
+        <div class="step rv"><div class="step-num">3</div><div><div class="step-title">Подай заявку</div><div class="step-text">Канал #заявка-в-администрацию — заполни расширенный шаблон с мотивацией.</div></div></div>
+        <div class="step rv"><div class="step-num">4</div><div><div class="step-title">Собеседование</div><div class="step-text">Лидер проведёт собеседование для оценки навыков и мотивации.</div></div></div>
+      </div>
+    </div>
+
+    <!-- DISCORD CTA -->
+    <div class="discord-block">
+      <div class="db-title">Готов вступить?</div>
+      <div class="db-text">Присоединяйся к нашему Discord-серверу и подавай заявку прямо сейчас.<br>Каждая заявка рассматривается индивидуально.</div>
+      <a href="https://discord.gg/venomSquad" class="btn-discord" target="_blank">🎮 Discord-сервер</a>
+      <a href="rules.html" class="btn-red">📜 Читать правила</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">☠ VENOM SQUAD ☠</div>
+  <div class="foot-sub">© 2024 · Fear the Venom · Minecraft PvP Clan</div>
+</footer>
+<script>
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    setTimeout(()=>{
+      document.querySelectorAll('#tab-'+btn.dataset.tab+' .rv').forEach((el,i)=>{
+        setTimeout(()=>el.classList.add('vis'),i*60);
+      });
+    },50);
+  });
+});
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);}),{threshold:0.07});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+const bgc=document.getElementById('bgc');const gl=bgc.getContext('webgl');let W,H;
+function rsz(){W=bgc.width=window.innerWidth;H=bgc.height=window.innerHeight;if(gl)gl.viewport(0,0,W,H);}rsz();window.addEventListener('resize',rsz);
+if(gl){const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);gl_PointSize=2.0;}`;const fs=`precision mediump float;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;gl_FragColor=vec4(1.,.0,.2,(1.-length(c)*2.)*.4);}`;function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);const N=80,pos=new Float32Array(N*2),vel=new Float32Array(N*2);for(let i=0;i<N;i++){pos[i*2]=Math.random()*2-1;pos[i*2+1]=Math.random()*2-1;vel[i*2]=(Math.random()-.5)*.0004;vel[i*2+1]=(Math.random()-.5)*.0004;}const buf=gl.createBuffer();const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);(function loop(){for(let i=0;i<N;i++){pos[i*2]+=vel[i*2];pos[i*2+1]+=vel[i*2+1];if(Math.abs(pos[i*2])>1)vel[i*2]*=-1;if(Math.abs(pos[i*2+1])>1)vel[i*2+1]*=-1;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,N);requestAnimationFrame(loop);})();}
+</script>
+</body>
+</html>
